@@ -82,7 +82,7 @@ const CAPTION_SAMPLES = [
 const CAPTION_INTERVAL_MS = 4200
 
 const PIN_FILLED = (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="currentColor">
     <g transform="rotate(45 12 12)">
       <path d="M16 9V4h1a1 1 0 0 0 0-2H7a1 1 0 0 0 0 2h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z" />
     </g>
@@ -262,13 +262,11 @@ function Welcome() {
     return () => image.removeEventListener("load", showIcon)
   }, [])
 
-  const popupPromoIcon = chineseFindIconReady ? (
-    <img src={CHINESE_FIND_ICON} alt="" />
-  ) : (
-    <span className="tool-btn-tile" aria-hidden="true">
-      繁
-    </span>
-  )
+  const chineseFindPromo = {
+    href: chineseFindHref,
+    icon: CHINESE_FIND_ICON,
+    label: "繁簡易搜"
+  }
   const shortcutParts = shortcut ? shortcut.split("+") : []
 
   // Clicking a window moves on to the step below it.
@@ -339,7 +337,7 @@ function Welcome() {
             url="github.com/fixicelo/pinyin-annotator"
             href={REPO_URL}
             onAdvance={() => advanceFrom(0)}
-            pinnedPromo={popupPromoIcon}>
+            promo={chineseFindPromo}>
             <div className="mock-page-text">
               <p>擴充功能收在網址列右邊的拼圖選單裡，點一下拼圖就會展開。</p>
             </div>
@@ -361,7 +359,7 @@ function Welcome() {
             url="github.com/fixicelo/pinyin-annotator"
             href={REPO_URL}
             onAdvance={() => advanceFrom(1)}
-            pinnedPromo={popupPromoIcon}>
+            promo={chineseFindPromo}>
             <div className="mock-page-text">
               <p>
                 在清單裡找到「拼音標註工具」，按下右邊的釘選圖示，它就會固定在工具列上。
@@ -370,12 +368,21 @@ function Welcome() {
             <div className="ext-menu">
               <a
                 className="ext-row ext-row-link"
+                data-store-link=""
+                data-chrome={CHINESE_FIND_STORES.chrome}
+                data-edge={CHINESE_FIND_STORES.edge}
+                data-firefox={CHINESE_FIND_STORES.firefox}
+                data-icon={CHINESE_FIND_ICON}
                 href={chineseFindHref}
                 target="_blank"
                 rel="noopener"
                 aria-label="繁簡易搜（在擴充功能商店開啟，另開新分頁）">
                 {chineseFindIconReady ? (
-                  <img className="ext-icon" src={CHINESE_FIND_ICON} alt="" />
+                  <img
+                    className="ext-icon store-icon"
+                    src={CHINESE_FIND_ICON}
+                    alt=""
+                  />
                 ) : (
                   <span
                     className="ext-icon tile chinese-find"
@@ -391,9 +398,11 @@ function Welcome() {
               <div className="ext-row is-active" aria-hidden="true">
                 <img className="ext-icon" src={iconUrl} alt="" />
                 <span className="ext-name">拼音標註工具</span>
-                <span className="ext-pin is-target">
+                <span className="ext-pin is-target" data-cursor="">
                   {PIN_OUTLINE}
-                  <span className="mock-badge">釘選</span>
+                  <span className="mock-badge" aria-hidden="true">
+                    釘選
+                  </span>
                   <Pointer />
                 </span>
               </div>
@@ -419,7 +428,7 @@ function Welcome() {
             tab="新手指南"
             url="github.com/fixicelo/pinyin-annotator"
             href={REPO_URL}
-            pinnedPromo={popupPromoIcon}>
+            promo={chineseFindPromo}>
             <div className="mock-page-text">
               <p>這個 popup 是真的，可以直接按。按一下 Annotate。</p>
             </div>
@@ -442,7 +451,7 @@ function Welcome() {
                 dangerouslySetInnerHTML={{ __html: captionHtml[captionIndex] }}
               />
             </div>
-            <div className="popup-mock" ref={popupHostRef}>
+            <div className="popup-mock" data-popup-mock="" ref={popupHostRef}>
               {popupRoot &&
                 createPortal(
                   <>

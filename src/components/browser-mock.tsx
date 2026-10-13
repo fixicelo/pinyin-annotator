@@ -68,11 +68,8 @@ const NavReload: React.FC = () => (
 )
 
 const Puzzle: React.FC = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path
-      d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v4h1.5a2.5 2.5 0 0 0 0 5H2v4a2 2 0 0 0 2 2h4v-1.5a2.5 2.5 0 0 1 5 0V22h4a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5Z"
-      fill="currentColor"
-    />
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v4h1.5a2.5 2.5 0 0 0 0 5H2v4a2 2 0 0 0 2 2h4v-1.5a2.5 2.5 0 0 1 5 0V22h4a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5Z" />
   </svg>
 )
 
@@ -84,8 +81,8 @@ interface BrowserMockProps {
   href: string
   /** Clicking the window moves on to the next step. */
   onAdvance?: () => void
-  /** A pinned extension in the toolbar, drawn as already there. */
-  pinnedPromo?: React.ReactNode
+  /** A pinned extension in the toolbar: a link out to its store listing. */
+  promo?: { href: string; icon: string; label: string }
   children: React.ReactNode
 }
 
@@ -99,11 +96,25 @@ export const BrowserMock: React.FC<BrowserMockProps> = ({
   url,
   href,
   onAdvance,
-  pinnedPromo,
+  promo,
   children
 }) => {
   const mockRef = useRef<HTMLDivElement>(null)
   const [inView, setInView] = useState(false)
+  const [promoIconReady, setPromoIconReady] = useState(false)
+
+  useEffect(() => {
+    if (!promo) {
+      return
+    }
+    // The store icon arrives over the network; until it does the button is not
+    // in the toolbar, the way an extension is not there before it is pinned.
+    const image = new Image()
+    const show = () => setPromoIconReady(true)
+    image.addEventListener("load", show)
+    image.src = promo.icon
+    return () => image.removeEventListener("load", show)
+  }, [promo])
 
   useEffect(() => {
     const mock = mockRef.current
@@ -127,6 +138,9 @@ export const BrowserMock: React.FC<BrowserMockProps> = ({
       className={`browser-mock${inView ? " in-view" : ""}`}
       data-browser={mode}
       data-advance={onAdvance ? "" : undefined}
+      data-tab={tab}
+      data-url={url}
+      data-href={href}
       onClick={(event) => {
         // The extensions menu holds a real store link; that click wins.
         if ((event.target as HTMLElement).closest("a")) {
@@ -159,11 +173,16 @@ export const BrowserMock: React.FC<BrowserMockProps> = ({
           <NavReload />
         </div>
         <div className="browser-omnibox">
-          <svg className="omnibox-lock" viewBox="0 0 24 24" fill="currentColor">
+          <svg
+            className="omnibox-lock"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true">
             <path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5Zm-3 8V6a3 3 0 1 1 6 0v3H9Z" />
           </svg>
           <a
             className="address-text"
+            data-address=""
             href={href}
             target="_blank"
             rel="noopener"
@@ -183,14 +202,27 @@ export const BrowserMock: React.FC<BrowserMockProps> = ({
               />
             </svg>
           </span>
-          {pinnedPromo && (
-            <span className="tool-btn pinned-btn">{pinnedPromo}</span>
+          {promo && (
+            <a
+              className="tool-btn store-tool-btn"
+              data-store-toolbar=""
+              href={promo.href}
+              target="_blank"
+              rel="noopener"
+              tabIndex={-1}
+              aria-label={promo.label}
+              hidden={!promoIconReady}>
+              <img src={promo.icon} alt="" />
+            </a>
           )}
-          {mode === "popup" && (
-            <span className="tool-btn pinned-btn is-target">
-              <img src={iconUrl} alt="" />
-            </span>
-          )}
+          <span
+            className={`tool-btn pinned-btn${
+              mode === "popup" ? " is-target" : ""
+            }`}
+            hidden={mode !== "popup"}>
+            <img src={iconUrl} alt="" />
+            {mode === "popup" && <Pointer />}
+          </span>
           <span
             className={`tool-btn puzzle-btn${mode === "menu" ? " is-open" : ""}${
               mode === "puzzle" ? " is-target" : ""
