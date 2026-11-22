@@ -99,7 +99,7 @@ async function sendToggleToTab(tabId: number, tabUrl?: string) {
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   // A frame that ended up annotated says so on its own, whatever asked for it —
-  // an action, Monitor mode following a page, or Auto-Annotate. Only the
+  // an action, Follow page changes, or annotate on page load. Only the
   // positive report moves the badge: a frame with no Chinese in it reports the
   // opposite and would otherwise fight the frame that has the captions.
   if (isFrameStatusReport(message) && sender.tab?.id !== undefined) {

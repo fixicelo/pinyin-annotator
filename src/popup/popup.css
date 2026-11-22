@@ -93,43 +93,6 @@
   opacity: 0.55;
 }
 
-/* One-time word about Auto-Annotate being on for a fresh install. */
-.notice {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 10px 12px;
-  border-radius: var(--border-radius-base);
-  background-color: var(--info-bg);
-  border: 1px solid var(--info-border);
-}
-
-.notice-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.notice-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--info-text);
-}
-
-.notice-desc {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
-.notice-dismiss {
-  font-size: 12px;
-  padding: 2px 8px;
-  color: var(--info-text);
-}
-
 /* Appearance folds away: it matters after the first annotation, not before. */
 .appearance {
   border: 1px solid var(--border-color);

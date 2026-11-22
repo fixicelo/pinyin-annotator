@@ -6,7 +6,7 @@ import { t, useI18n } from "~lib/i18n"
 import AnnotationStatus from "./AnnotationStatus"
 import AppearanceSection from "./AppearanceSection"
 import AppTitle from "./AppTitle"
-import AutoAnnotateOption from "./AutoAnnotateOption"
+import AnnotateOnLoadOption from "./AnnotateOnLoadOption"
 import ButtonGroup from "./ButtonGroup"
 import FollowChangesOption from "./FollowChangesOption"
 import HighlightedTextDisplay from "./HighlightedTextDisplay"
@@ -70,7 +70,7 @@ const PopupView: React.FC<PopupViewProps> = ({
           communicateWithContentScript={communicateWithContentScript}
           disabled={!isAvailable}
         />
-        <AutoAnnotateOption
+        <AnnotateOnLoadOption
           communicateWithContentScript={communicateWithContentScript}
           disabled={!isAvailable}
         />

@@ -22,7 +22,7 @@ Der Pinyin-Annotator ist eine Browser-Erweiterung, die **Hanyu-Pinyin-** oder **
 - 🀄 **Vereinfachtes und traditionelles Chinesisch**: Unterstützt sowohl vereinfachtes (简体) als auch traditionelles (繁體) Chinesisch.
 - ✌️ **Einfacher Zugriff**: Markiere Text und klicke auf das Erweiterungssymbol, um Annotationen für den ausgewählten Text zu sehen, ohne die gesamte Seite zu annotieren.
 - ⌨️ **Tastenkombination**: `Alt` (`Option` unter macOS) + `Shift` + `P` zum Ein-/Ausschalten der Annotation (anpassbar).
-- ⚡ **Auto-Annotation**: Optional Seiten beim Laden automatisch annotieren.
+- ⚡ **Beim Seitenaufruf annotieren**: Optional Seiten beim Laden automatisch annotieren.
 - 📃 **Open Source**: Code auf [GitHub](https://github.com/fixicelo/pinyin-annotator) ansehen und beitragen.
 
 ## 🔮 Geplante Funktionen (Pull Requests willkommen)
@@ -33,8 +33,8 @@ Der Pinyin-Annotator ist eine Browser-Erweiterung, die **Hanyu-Pinyin-** oder **
 ## 🚩 Bekannte Probleme
 
 - **YouTube**: Falsche Videotitel beim Wechsel zwischen Seiten auf YouTube.
-- **Google-KI-Modus**: Abgeschnittene Sätze im Google-KI-Modus, wenn die Auto-Annotation aktiviert ist.
-- **Bilibili**: Die Navigationsleiste kann verschwinden, wenn die Auto-Annotation aktiviert ist.
+- **Google-KI-Modus**: Abgeschnittene Sätze im Google-KI-Modus, wenn „Beim Seitenaufruf annotieren“ aktiviert ist.
+- **Bilibili**: Die Navigationsleiste kann verschwinden, wenn „Beim Seitenaufruf annotieren“ aktiviert ist.
 
 ## 🔨 Produktions-Build erstellen
 

@@ -5,7 +5,7 @@ import { useStorage } from "@plasmohq/storage/hook"
 import { StorageKey, UserAction, type UserPreferences } from "~constants"
 import { t, useI18n } from "~lib/i18n"
 
-interface AutoAnnotateOptionProps {
+interface AnnotateOnLoadOptionProps {
   communicateWithContentScript: (
     action: UserAction,
     data?: UserPreferences
@@ -13,7 +13,7 @@ interface AutoAnnotateOptionProps {
   disabled?: boolean
 }
 
-const AutoAnnotateOption: React.FC<AutoAnnotateOptionProps> = ({
+const AnnotateOnLoadOption: React.FC<AnnotateOnLoadOptionProps> = ({
   communicateWithContentScript,
   disabled = false
 }) => {
@@ -35,9 +35,9 @@ const AutoAnnotateOption: React.FC<AutoAnnotateOptionProps> = ({
   return (
     <div
       className={`option-row option-row-last${disabled ? " is-disabled" : ""}`}
-      title={t("autoAnnotateTooltip")}>
+      title={t("annotateOnLoadTooltip")}>
       <span className="text-strong" style={{ fontSize: "13px" }}>
-        {t("autoAnnotateTitle")}
+        {t("annotateOnLoadTitle")}
       </span>
       <label className="switch">
         <input
@@ -52,4 +52,4 @@ const AutoAnnotateOption: React.FC<AutoAnnotateOptionProps> = ({
   )
 }
 
-export default AutoAnnotateOption
+export default AnnotateOnLoadOption

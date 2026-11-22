@@ -480,10 +480,10 @@ function Options() {
                 <div className="settings-row">
                   <div className="settings-row-content">
                     <span className="settings-row-title">
-                      {t("optionsAutoAnnotateTitle")}
+                      {t("optionsAnnotateOnLoadTitle")}
                     </span>
                     <span className="settings-row-desc">
-                      {t("optionsAutoAnnotateDesc")}
+                      {t("optionsAnnotateOnLoadDesc")}
                     </span>
                   </div>
                   <div className="settings-row-action">

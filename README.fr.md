@@ -22,7 +22,7 @@ Annotateur Pinyin est une extension de navigateur qui superpose des annotations 
 - 🀄 **Chinois simplifié et traditionnel** : prend en charge le chinois simplifié (简体) et traditionnel (繁體).
 - ✌️ **Accessibilité facile** : surlignez du texte et cliquez sur l'icône de l'extension pour voir les annotations du texte sélectionné sans annoter toute la page.
 - ⌨️ **Raccourci clavier** : `Alt` (`Option` sur macOS) + `Shift` + `P` pour activer/désactiver l'annotation (personnalisable).
-- ⚡ **Auto-annotation** : annotez les pages automatiquement au chargement (optionnel).
+- ⚡ **Annoter au chargement de la page** : annotez les pages automatiquement au chargement (optionnel).
 - 📃 **Open source** : consultez et contribuez au code sur [GitHub](https://github.com/fixicelo/pinyin-annotator).
 
 ## 🔮 Fonctionnalités prévues (les pull requests sont les bienvenues)
@@ -33,8 +33,8 @@ Annotateur Pinyin est une extension de navigateur qui superpose des annotations 
 ## 🚩 Problèmes connus
 
 - **YouTube** : titres de vidéos incorrects lors du changement de page sur YouTube.
-- **Mode IA de Google** : phrases tronquées dans le mode IA de Google lorsque l'auto-annotation est activée.
-- **Bilibili** : l'en-tête de navigation peut disparaître lorsque l'auto-annotation est activée.
+- **Mode IA de Google** : phrases tronquées dans le mode IA de Google lorsque l'option « Annoter au chargement de la page » est activée.
+- **Bilibili** : l'en-tête de navigation peut disparaître lorsque l'option « Annoter au chargement de la page » est activée.
 
 ## 🔨 Créer une compilation de production
 

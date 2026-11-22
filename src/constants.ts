@@ -64,6 +64,7 @@ export enum StorageKey {
   selectedDict = "selectedDict",
   customDictUrl = "customDictUrl",
   rubyPosition = "rubyPosition",
+  // Persisted name; the UI calls this option "Annotate on page load".
   autoAnnotate = "autoAnnotate",
   annotationScale = "annotationScale",
   scaleTextTogether = "scaleTextTogether",

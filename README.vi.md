@@ -22,7 +22,7 @@ Chú thích Pinyin là tiện ích mở rộng trình duyệt giúp thêm chú t
 - 🀄 **Tiếng Trung giản thể và phồn thể**: Hỗ trợ cả tiếng Trung giản thể (简体) và phồn thể (繁體).
 - ✌️ **Dễ truy cập**: Bôi đen văn bản và nhấp biểu tượng tiện ích để xem chú thích cho đoạn đã chọn mà không cần chú thích toàn trang.
 - ⌨️ **Phím tắt**: `Alt` (`Option` trên macOS) + `Shift` + `P` để bật/tắt chú thích (có thể tùy chỉnh).
-- ⚡ **Tự động chú thích**: Tùy chọn tự động chú thích trang khi tải.
+- ⚡ **Chú thích khi tải trang**: Tùy chọn tự động chú thích trang khi tải.
 - 📃 **Mã nguồn mở**: Xem và đóng góp mã trên [GitHub](https://github.com/fixicelo/pinyin-annotator).
 
 ## 🔮 Tính năng dự kiến (Hoan nghênh Pull Request)
@@ -33,8 +33,8 @@ Chú thích Pinyin là tiện ích mở rộng trình duyệt giúp thêm chú t
 ## 🚩 Sự cố đã biết
 
 - **YouTube**: Tựa đề video sai khi chuyển giữa các trang trên YouTube.
-- **Google AI mode**: Câu bị cắt trong Google AI mode khi bật Tự động chú thích.
-- **Bilibili**: Thanh điều hướng có thể biến mất khi bật Tự động chú thích.
+- **Google AI mode**: Câu bị cắt trong Google AI mode khi bật “Chú thích khi tải trang”.
+- **Bilibili**: Thanh điều hướng có thể biến mất khi bật “Chú thích khi tải trang”.
 
 ## 🔨 Tạo bản build production
 

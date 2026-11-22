@@ -79,9 +79,9 @@
     "message": "페이지 변화 따라가기",
     "description": "팝업: 모니터 모드 옵션 레이블."
   },
-  "autoAnnotateTitle": {
-    "message": "자동 주석",
-    "description": "팝업: 자동 주석 옵션 레이블."
+  "annotateOnLoadTitle": {
+    "message": "페이지 로드 시 주석",
+    "description": "팝업: 페이지 로드 시 주석 옵션 레이블."
   },
   "selectedTextLabel": {
     "message": "선택한 텍스트",
@@ -143,13 +143,13 @@
     "message": "동작",
     "description": "옵션: 동작 섹션 제목."
   },
-  "optionsAutoAnnotateTitle": {
-    "message": "자동 주석: 모든 페이지에서",
-    "description": "옵션: 자동 주석 설정 이름."
+  "optionsAnnotateOnLoadTitle": {
+    "message": "페이지 로드 시 주석",
+    "description": "옵션: 페이지 로드 시 주석 설정 이름."
   },
-  "optionsAutoAnnotateDesc": {
+  "optionsAnnotateOnLoadDesc": {
     "message": "새 페이지를 열 때마다 자동으로 주석을 답니다.",
-    "description": "옵션: 자동 주석 설정 설명."
+    "description": "옵션: 페이지 로드 시 주석 설정 설명."
   },
   "optionsFollowChangesTitle": {
     "message": "페이지 변화 따라가기",
@@ -291,7 +291,7 @@
     "message": "페이지나 자막이 바뀌면 주석을 갱신합니다. 자막이 한 줄씩 따라오는 것도 이 기능 덕분입니다.",
     "description": "Popup: tooltip on an option row."
   },
-  "autoAnnotateTooltip": {
+  "annotateOnLoadTooltip": {
     "message": "페이지를 로드할 때마다 병음을 자동으로 주석 처리합니다.",
     "description": "Popup: tooltip on an option row."
   },

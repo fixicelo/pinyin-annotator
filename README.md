@@ -22,7 +22,7 @@ Pinyin Annotator is a browser extension that overlays **Hanyu Pinyin** or **Zhuy
 - 🀄 **Simplified and Traditional Chinese**: Support both Simplified (简体) and Traditional (繁體) Chinese.
 - ✌️ **Easy Accessibility**: Highlight text and click the extension icon to view annotations for the selected text without annotating the entire page.
 - ⌨️ **Keyboard shortcut**: `Alt`(`Option` on macOS) + `Shift` + `P` to toggle annotation on/off (customizable).
-- ⚡ **Auto-Annotate**: Optionally annotate pages automatically on load.
+- ⚡ **Annotate on page load**: Optionally annotate pages automatically as they open.
 - 📃 **Open-Source**: Review and contribute to the code on [GitHub](https://github.com/fixicelo/pinyin-annotator).
 
 ## 🔮 Planned Features (Pull Requests are Welcome)
@@ -33,8 +33,8 @@ Pinyin Annotator is a browser extension that overlays **Hanyu Pinyin** or **Zhuy
 ## 🚩 Known Issues
 
 - **YouTube**: Incorrect video titles when transitioning between pages on YouTube.
-- **Google AI mode**: Sentences truncated in Google AI mode when the Auto-Annotate is enabled.
-- **Bilibili**: Navigation header may disappear when Auto-Annotate is enabled.
+- **Google AI mode**: Sentences truncated in Google AI mode when Annotate on page load is enabled.
+- **Bilibili**: Navigation header may disappear when Annotate on page load is enabled.
 
 ## 🔨 Making a Production Build
 

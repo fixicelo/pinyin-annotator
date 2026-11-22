@@ -79,9 +79,9 @@
     "message": "跟隨頁面變化",
     "description": "彈出視窗：監控模式選項標籤。"
   },
-  "autoAnnotateTitle": {
-    "message": "自動標註",
-    "description": "彈出視窗：自動標註選項標籤。"
+  "annotateOnLoadTitle": {
+    "message": "載入頁面時標註",
+    "description": "彈出視窗：載入頁面時標註選項標籤。"
   },
   "selectedTextLabel": {
     "message": "選取的文字",
@@ -143,13 +143,13 @@
     "message": "行為",
     "description": "選項：行為區域標題。"
   },
-  "optionsAutoAnnotateTitle": {
-    "message": "自動標註：每個頁面",
-    "description": "選項：自動標註設定名稱。"
+  "optionsAnnotateOnLoadTitle": {
+    "message": "載入頁面時標註",
+    "description": "選項：載入頁面時標註設定名稱。"
   },
-  "optionsAutoAnnotateDesc": {
+  "optionsAnnotateOnLoadDesc": {
     "message": "每次開啟新頁面時自動標註。",
-    "description": "選項：自動標註設定描述。"
+    "description": "選項：載入頁面時標註設定描述。"
   },
   "optionsFollowChangesTitle": {
     "message": "跟隨頁面變化",
@@ -291,7 +291,7 @@
     "message": "頁面或字幕變動時自動更新標註，字幕能一句句跟上就是靠它。",
     "description": "Popup: tooltip on an option row."
   },
-  "autoAnnotateTooltip": {
+  "annotateOnLoadTooltip": {
     "message": "每次載入頁面時自動標註拼音。",
     "description": "Popup: tooltip on an option row."
   },

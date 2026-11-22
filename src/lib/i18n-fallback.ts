@@ -25,7 +25,7 @@ export const i18nFallback: Record<string, string> = {
   buttonClear: "Clear",
   buttonAnnotate: "Annotate",
   followChangesTitle: "Follow page changes",
-  autoAnnotateTitle: "Auto-Annotate",
+  annotateOnLoadTitle: "Annotate on page load",
   selectedTextLabel: "Selected Text",
   optionsAppearanceTitle: "Appearance",
   optionsWritingSystem: "Writing system",
@@ -42,8 +42,8 @@ export const i18nFallback: Record<string, string> = {
   optionBelow: "Below",
   optionRight: "Right",
   optionsBehaviorTitle: "Behavior",
-  optionsAutoAnnotateTitle: "Auto-annotate: On every page",
-  optionsAutoAnnotateDesc:
+  optionsAnnotateOnLoadTitle: "Annotate on page load",
+  optionsAnnotateOnLoadDesc:
     "Automatically annotate whenever you open a new page.",
   optionsFollowChangesTitle: "Follow page changes",
   optionsFollowChangesDesc:
@@ -84,7 +84,7 @@ export const i18nFallback: Record<string, string> = {
     "Open about:addons → Gear → Manage Extension Shortcuts",
   followChangesTooltip:
     "Keeps annotations up to date when a page — or a video's captions — changes. It is what makes subtitles follow along.",
-  autoAnnotateTooltip: "Automatically annotate pinyin on every page load.",
+  annotateOnLoadTooltip: "Automatically annotate pinyin on every page load.",
   optionsLanguage: "Language",
   optionsLanguageDesc: "Choose the language for the extension interface.",
   optionsFollowSystem: "Use browser language"
