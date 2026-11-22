@@ -9,7 +9,8 @@ import {
   PronunciationSystem,
   RESULT_CLASS,
   TAG_NAME,
-  ToneType
+  ToneType,
+  type HtmlOptions
 } from "~constants"
 import {
   buildAnnotatedFragment,
@@ -26,7 +27,7 @@ import {
 const SYMBOL = { toneType: ToneType.Symbol }
 
 /** Renders `text` into a detached container the way the content script does. */
-function annotate(text: string, options = SYMBOL) {
+function annotate(text: string, options: HtmlOptions = SYMBOL) {
   const container = document.createElement("div")
   container.textContent = text
   container.replaceChildren(buildAnnotatedFragment(text, options))

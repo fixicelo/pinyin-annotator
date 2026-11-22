@@ -1,3 +1,9 @@
+/** A stylesheet imported for its side effects. */
+declare module "*.css" {
+  const css: string
+  export default css
+}
+
 /**
  * Vite returns a stylesheet's text, instead of injecting it, when it is
  * imported with `?inline` — used to hand the popup's stylesheet to the guide's
