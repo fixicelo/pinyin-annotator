@@ -94,13 +94,20 @@ export const i18nFallback: Record<string, string> = {
   welcomeTagline:
     "Readings above every Chinese character — on web pages and in video captions.",
   welcomeHeroTags: "Pages · Captions · Pinyin and Zhuyin · Shortcut",
+  welcomeHeroTagsAndroid: "Pages · Captions · Pinyin and Zhuyin",
   welcomeStep1Title: "Open the extensions menu",
   welcomeStep1Body:
     "Extensions sit behind the puzzle piece at the right of the address bar. Click it and the list opens.",
+  welcomeStep1BodyAndroid:
+    "Firefox for Android keeps extensions in its menu. Open the menu, then choose Extensions.",
+  welcomeMenuExtensions: "Extensions",
   welcomeMockTab: "Getting started",
   welcomeStep2Title: "Pin “$1”",
   welcomeStep2Body:
     "Find $1 in the list and click the pin beside it. It stays on the toolbar from then on.",
+  welcomeStep2TitleAndroid: "Tap “$1”",
+  welcomeStep2BodyAndroid:
+    "Choose $1 from the list; its panel opens over the page you are reading.",
   welcomePinBadge: "Pin",
   welcomeManageExtensions: "Manage extensions",
   welcomePromoAria: "$1 — opens in the extension store, in a new tab",

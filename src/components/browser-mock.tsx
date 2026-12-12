@@ -177,7 +177,7 @@ export const BrowserMock: React.FC<BrowserMockProps> = ({
           </a>
         </div>
         <div className="browser-actions">
-          <span className="tool-btn">
+          <span className="tool-btn browser-star">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path
                 d="m12 3.7 2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.9z"

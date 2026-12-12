@@ -323,11 +323,20 @@
   "welcomeHeroTags": {
     "message": "ページ · 字幕 · ピンインと注音 · ショートカット"
   },
+  "welcomeHeroTagsAndroid": {
+    "message": "ページ · 字幕 · ピンインと注音"
+  },
   "welcomeStep1Title": {
     "message": "拡張機能メニューを開く"
   },
   "welcomeStep1Body": {
     "message": "拡張機能はアドレスバー右側のパズルピースの中にあります。クリックすると一覧が開きます。"
+  },
+  "welcomeStep1BodyAndroid": {
+    "message": "Firefox for Android では、拡張機能はブラウザのメニューにあります。メニューを開いて「拡張機能」を選びます。"
+  },
+  "welcomeMenuExtensions": {
+    "message": "拡張機能"
   },
   "welcomeMockTab": {
     "message": "はじめに"
@@ -337,6 +346,12 @@
   },
   "welcomeStep2Body": {
     "message": "一覧で「$1」を探し、右側のピンアイコンをクリックすると、ツールバーに固定されます。"
+  },
+  "welcomeStep2TitleAndroid": {
+    "message": "「$1」をタップ"
+  },
+  "welcomeStep2BodyAndroid": {
+    "message": "一覧から「$1」を選ぶと、いま読んでいるページの上にパネルが開きます。"
   },
   "welcomePinBadge": {
     "message": "ピン留め"

@@ -122,6 +122,8 @@ h3 {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.02em;
+  /* Break between the " · " terms, never inside a term. */
+  word-break: keep-all;
 }
 
 /* Steps ------------------------------------------------------------------ */
@@ -220,6 +222,14 @@ h3 {
   margin-top: 24px;
   padding: 16px 0 14px;
   background: linear-gradient(to top, var(--bg) 78%, transparent);
+}
+
+/* Firefox for Android can be a tablet as well as a phone; the closing bar is
+   the end of the page there, not a bar that follows the thumb. */
+.onboarding-shell.is-android .onboarding-footer {
+  position: static;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  background: none;
 }
 
 .onboarding-footer p {
@@ -532,6 +542,12 @@ a.address-text:hover {
 /* Keep the page text clear of the floating UI: the popup on the right of step
    3, the extensions menu on the right of step 2. */
 @media (min-width: 621px) {
+  /* The popup floats over the page, so it adds nothing to the window's height;
+     reserve room for the whole panel or the window clips its last row. */
+  .browser-mock[data-browser="popup"] .browser-view {
+    min-height: 580px;
+  }
+
   .browser-mock[data-browser="popup"] .mock-page-text,
   .browser-mock[data-browser="popup"] .mock-article,
   .browser-mock[data-browser="popup"] .caption-stage {
@@ -716,6 +732,324 @@ a.address-text:hover {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ==========================================================================
+   Firefox for Android window
+
+   The phone steps use a window of their own: Firefox for Android has no
+   puzzle piece and no pin, so drawing the Chrome toolbar there would teach
+   the wrong gesture. The frame stays phone-sized on a tablet, where the
+   surrounding card is wider than any phone.
+   ========================================================================== */
+
+.phone-mock {
+  --c-frame: #dee1e6;
+  --c-surface: #ffffff;
+  --c-field: #f1f3f4;
+  --c-line: #c9ced6;
+  --c-text: #202124;
+  --c-muted: #5f6368;
+  --c-accent: #1a73e8;
+
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  border: 1px solid var(--c-line);
+  border-radius: 24px;
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    sans-serif;
+  box-shadow:
+    0 22px 44px -20px rgba(15, 23, 42, 0.4),
+    0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  .phone-mock {
+    --c-frame: #202124;
+    --c-surface: #292a2d;
+    --c-field: #3c4043;
+    --c-line: #3c4043;
+    --c-text: #e8eaed;
+    --c-muted: #9aa0a6;
+  }
+}
+
+.phone-mock[data-advance] {
+  cursor: pointer;
+}
+
+.phone-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px 2px;
+  background: var(--c-surface);
+  color: var(--c-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.phone-status-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.phone-status-icons svg {
+  width: 13px;
+  height: 13px;
+}
+
+.phone-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 10px;
+  background: var(--c-surface);
+}
+
+.phone-tab-count {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--c-muted);
+  border-radius: 7px;
+  color: var(--c-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.phone-omnibox {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--c-field);
+  color: var(--c-text);
+  font-size: 13px;
+}
+
+.phone-lock {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--c-secure);
+}
+
+.phone-menu-btn {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--c-muted);
+}
+
+.phone-menu-btn > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.phone-menu-btn.is-target {
+  background: color-mix(in srgb, var(--c-accent) 14%, transparent);
+  color: var(--c-accent);
+  box-shadow: 0 0 0 2px var(--c-accent);
+}
+
+.phone-menu-btn .cursor {
+  right: -7px;
+  bottom: -9px;
+}
+
+.phone-view {
+  position: relative;
+  min-height: 320px;
+  padding: 14px;
+  background: var(--c-surface);
+}
+
+.phone-mock .mock-page-text p {
+  margin: 0;
+  color: var(--c-text);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+/* The menu opens over the page, as it does on the phone. */
+.phone-menu-sheet {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 8px;
+  border: 1px solid var(--c-line);
+  border-radius: 18px;
+  background: var(--c-surface);
+  box-shadow:
+    0 16px 34px -10px rgba(15, 23, 42, 0.38),
+    0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+.phone-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: var(--c-muted);
+  font-size: 13px;
+}
+
+.phone-menu-row.is-active {
+  background: color-mix(in srgb, var(--c-accent) 12%, transparent);
+  color: var(--c-accent);
+}
+
+.phone-menu-glyph {
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+
+.phone-menu-placeholder {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c-muted) 18%, transparent);
+}
+
+.phone-menu-label {
+  flex: 1;
+  font-weight: 600;
+}
+
+.phone-chevron {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--c-muted);
+}
+
+.phone-menu-row.is-active .phone-chevron {
+  color: var(--c-accent);
+}
+
+.phone-menu-sep {
+  height: 1px;
+  margin: 6px 10px;
+  background: var(--c-line);
+}
+
+/* The Extensions screen, with this extension and the sibling recommendation. */
+.phone-sheet {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  z-index: 3;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: 18px;
+  background: var(--c-surface);
+  box-shadow:
+    0 16px 34px -10px rgba(15, 23, 42, 0.38),
+    0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+.phone-sheet-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px 9px;
+  border-bottom: 1px solid var(--c-line);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.phone-sheet-manage {
+  color: var(--c-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.phone-ext-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  color: inherit;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.phone-ext-row.is-active {
+  background: color-mix(in srgb, var(--c-accent) 11%, transparent);
+}
+
+.phone-ext-row[href]:hover {
+  background: color-mix(in srgb, var(--c-accent) 9%, transparent);
+}
+
+.phone-ext-icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.phone-ext-icon.is-round {
+  border-radius: 50%;
+}
+
+.phone-ext-name {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.phone-ext-row .cursor {
+  right: 12px;
+  bottom: -2px;
+}
+
+.phone-external {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--c-muted);
+}
+
+/* The real popup fills the phone window and stays in the flow, where it can be
+   used: on a phone there is no room to float it over the page and also show
+   the page it is annotating. */
+.phone-mock .popup-mock {
+  position: static;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 14px;
+  filter: none;
+  transform: none;
+  animation: none;
 }
 
 /* ==========================================================================
@@ -983,53 +1317,145 @@ a.address-text:hover {
 
 @media (max-width: 620px) {
   .onboarding-shell {
-    padding: 32px 16px 0;
+    padding: 24px 16px 0;
   }
 
+  /* The title, the icon and the language picker cannot share one row on a
+     phone: the picker's own labels are long enough to force the title onto
+     two lines. Put the icon beside the title, then give the picker its own
+     full-width row. */
   .onboarding-header {
-    gap: 14px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
     margin-bottom: 28px;
   }
 
   .onboarding-header img {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
+    grid-row: 1;
+    width: 56px;
+    height: 56px;
+    border-radius: 15px;
+  }
+
+  .onboarding-header > div:not(.onboarding-lang) {
+    grid-column: 2;
+    min-width: 0;
   }
 
   .onboarding-header h1 {
     font-size: 30px;
+    line-height: 1.15;
+  }
+
+  .onboarding-header p {
+    margin-top: 8px;
+    max-width: none;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .hero-tags {
+    font-size: 13px;
+  }
+
+  /* The base rules sit later in this file, so the grid placement and the
+     full-width picker need a selector that outranks them. */
+  .onboarding-header .onboarding-lang {
+    grid-column: 1 / -1;
+    align-self: stretch;
+    margin: 16px 0 0;
+  }
+
+  .onboarding-header .lang-select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 15px;
   }
 
   .step {
-    padding: 18px;
+    margin-bottom: 16px;
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .step-head {
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+  }
+
+  .step-number {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
   }
 
   .step-head h2 {
     font-size: 20px;
   }
 
-  /* Stack the closing bar so the button keeps a single line. */
-  .onboarding-footer {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-  }
-
-  .button.primary {
-    width: 100%;
+  .step p {
+    font-size: 16px;
+    line-height: 1.65;
   }
 
   .browser-view {
+    min-height: 0;
     padding: 12px;
   }
 
-  .browser-omnibox,
+  /* The window is a drawing, not a shrunken desktop browser: drop the
+     controls the step is not about and keep the address bar readable. */
+  .browser-toolbar {
+    gap: 4px;
+    padding: 6px 8px;
+  }
+
+  .browser-nav,
+  .browser-star,
   .avatar-btn {
     display: none;
   }
 
-  .ext-menu,
+  .browser-omnibox {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .browser-actions {
+    gap: 0;
+    margin-left: auto;
+  }
+
+  .nav-btn,
+  .tool-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nav-btn svg,
+  .tool-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .pinned-btn img,
+  .store-tool-btn img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ext-menu {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 14px;
+  }
+
   .popup-mock {
     position: static;
     width: 100%;
@@ -1038,8 +1464,88 @@ a.address-text:hover {
     filter: none;
   }
 
-  .ext-menu {
-    margin-top: 14px;
+  .browser-mock[data-browser="popup"] .mock-page-text {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+  }
+
+  .phone-view {
+    min-height: 300px;
+    padding: 12px;
+  }
+
+  .phone-mock {
+    border-radius: 20px;
+  }
+
+  .phone-statusbar {
+    padding: 7px 14px 2px;
+  }
+
+  .phone-toolbar {
+    padding: 5px 9px 9px;
+  }
+
+  .phone-sheet,
+  .phone-menu-sheet {
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+  }
+
+  /* The closing bar used to be sticky, and on a phone it covered the very
+     controls the guide asks the reader to try. It is the end of the page. */
+  .onboarding-footer {
+    position: static;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 0 0 calc(20px + env(safe-area-inset-bottom));
+    background: none;
+  }
+
+  .onboarding-footer p {
+    font-size: 13px;
+  }
+
+  .onboarding-footer-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .onboarding-footer-actions .button {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 12px 16px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .button.primary {
+    width: auto;
+  }
+
+  .section-head h2 {
+    font-size: 24px;
+  }
+
+  .feature-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 400px) {
+  .onboarding-header h1 {
+    font-size: 27px;
+  }
+
+  .step {
+    padding: 14px;
+  }
+
+  .step-head h2 {
+    font-size: 19px;
   }
 }
 
@@ -1116,9 +1622,11 @@ a.address-text:hover {
   object-fit: cover;
 }
 
-/* The popup in step 3 is the shipped one; only its anchor is new. */
+/* The popup in step 3 is the shipped one; only its anchor is new. It never
+   grows past the window that holds it, which on a phone is narrower than the
+   popup's own 420px. */
 .popup-mock {
-  width: 420px;
+  width: min(420px, 100%);
 }
 
 .popup-mock .popup {

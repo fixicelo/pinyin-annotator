@@ -323,11 +323,20 @@
   "welcomeHeroTags": {
     "message": "網頁標註 · 影片字幕 · 拼音與注音 · 快捷鍵"
   },
+  "welcomeHeroTagsAndroid": {
+    "message": "網頁標註 · 影片字幕 · 拼音與注音"
+  },
   "welcomeStep1Title": {
     "message": "開啟擴充功能選單"
   },
   "welcomeStep1Body": {
     "message": "擴充功能收在網址列右邊的拼圖選單裡，點一下拼圖就會展開。"
+  },
+  "welcomeStep1BodyAndroid": {
+    "message": "Firefox Android 把擴充功能收在瀏覽器選單裡。開啟選單，再選「擴充功能」。"
+  },
+  "welcomeMenuExtensions": {
+    "message": "擴充功能"
   },
   "welcomeMockTab": {
     "message": "新手指南"
@@ -337,6 +346,12 @@
   },
   "welcomeStep2Body": {
     "message": "在清單裡找到「$1」，按下右邊的釘選圖示，它就會固定在工具列上。"
+  },
+  "welcomeStep2TitleAndroid": {
+    "message": "點選「$1」"
+  },
+  "welcomeStep2BodyAndroid": {
+    "message": "在清單裡選擇「$1」，它的面板會開在正在閱讀的頁面上。"
   },
   "welcomePinBadge": {
     "message": "釘選"

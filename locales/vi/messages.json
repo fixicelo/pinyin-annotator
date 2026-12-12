@@ -323,11 +323,20 @@
   "welcomeHeroTags": {
     "message": "Trang web · Phụ đề · Pinyin và chú âm · Phím tắt"
   },
+  "welcomeHeroTagsAndroid": {
+    "message": "Trang web · Phụ đề · Pinyin và chú âm"
+  },
   "welcomeStep1Title": {
     "message": "Mở menu tiện ích"
   },
   "welcomeStep1Body": {
     "message": "Tiện ích nằm sau biểu tượng mảnh ghép ở bên phải thanh địa chỉ. Bấm vào đó là danh sách mở ra."
+  },
+  "welcomeStep1BodyAndroid": {
+    "message": "Firefox trên Android đặt tiện ích trong menu trình duyệt. Mở menu rồi chọn Tiện ích."
+  },
+  "welcomeMenuExtensions": {
+    "message": "Tiện ích"
   },
   "welcomeMockTab": {
     "message": "Bắt đầu"
@@ -337,6 +346,12 @@
   },
   "welcomeStep2Body": {
     "message": "Tìm $1 trong danh sách và bấm vào biểu tượng ghim bên cạnh. Từ đó nó sẽ nằm trên thanh công cụ."
+  },
+  "welcomeStep2TitleAndroid": {
+    "message": "Chạm vào “$1”"
+  },
+  "welcomeStep2BodyAndroid": {
+    "message": "Chọn $1 trong danh sách; bảng điều khiển của tiện ích sẽ mở ngay trên trang bạn đang đọc."
   },
   "welcomePinBadge": {
     "message": "Ghim"

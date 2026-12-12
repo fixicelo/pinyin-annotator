@@ -323,11 +323,20 @@
   "welcomeHeroTags": {
     "message": "Páginas · Legendas · Pinyin e zhuyin · Atalho"
   },
+  "welcomeHeroTagsAndroid": {
+    "message": "Páginas · Legendas · Pinyin e zhuyin"
+  },
   "welcomeStep1Title": {
     "message": "Abra o menu de extensões"
   },
   "welcomeStep1Body": {
     "message": "As extensões ficam atrás da peça de quebra-cabeça à direita da barra de endereços. Um clique abre a lista."
+  },
+  "welcomeStep1BodyAndroid": {
+    "message": "O Firefox para Android mantém as extensões no menu. Abra o menu e escolha Extensões."
+  },
+  "welcomeMenuExtensions": {
+    "message": "Extensões"
   },
   "welcomeMockTab": {
     "message": "Primeiros passos"
@@ -337,6 +346,12 @@
   },
   "welcomeStep2Body": {
     "message": "Encontre o $1 na lista e clique no alfinete ao lado. A partir daí ele fica na barra de ferramentas."
+  },
+  "welcomeStep2TitleAndroid": {
+    "message": "Toque em “$1”"
+  },
+  "welcomeStep2BodyAndroid": {
+    "message": "Escolha o $1 na lista; o painel dele abre sobre a página que você está lendo."
   },
   "welcomePinBadge": {
     "message": "Fixar"

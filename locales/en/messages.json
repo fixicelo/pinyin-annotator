@@ -327,6 +327,10 @@
     "message": "Pages · Captions · Pinyin and Zhuyin · Shortcut",
     "description": "Three to four keywords separated by dots."
   },
+  "welcomeHeroTagsAndroid": {
+    "message": "Pages · Captions · Pinyin and Zhuyin",
+    "description": "Hero feature list on Firefox for Android, which has no keyboard shortcut."
+  },
   "welcomeStep1Title": {
     "message": "Open the extensions menu",
     "description": "Heading of the first illustration."
@@ -334,6 +338,14 @@
   "welcomeStep1Body": {
     "message": "Extensions sit behind the puzzle piece at the right of the address bar. Click it and the list opens.",
     "description": "Where the extensions menu is and that clicking it opens it."
+  },
+  "welcomeStep1BodyAndroid": {
+    "message": "Firefox for Android keeps extensions in its menu. Open the menu, then choose Extensions.",
+    "description": "Step 1 instruction for Firefox for Android, where the extensions menu is in the browser menu."
+  },
+  "welcomeMenuExtensions": {
+    "message": "Extensions",
+    "description": "Firefox for Android menu and Extensions screen label."
   },
   "welcomeMockTab": {
     "message": "Getting started",
@@ -346,6 +358,14 @@
   "welcomeStep2Body": {
     "message": "Find $1 in the list and click the pin beside it. It stays on the toolbar from then on.",
     "description": "How to pin the extension, with the product name as $1."
+  },
+  "welcomeStep2TitleAndroid": {
+    "message": "Tap “$1”",
+    "description": "Step 2 title for Firefox for Android; $1 is the extension name."
+  },
+  "welcomeStep2BodyAndroid": {
+    "message": "Choose $1 from the list; its panel opens over the page you are reading.",
+    "description": "Step 2 instruction for Firefox for Android; $1 is the extension name."
   },
   "welcomePinBadge": {
     "message": "Pin",

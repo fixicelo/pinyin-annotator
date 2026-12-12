@@ -323,11 +323,20 @@
   "welcomeHeroTags": {
     "message": "Pages · Sous-titres · Pinyin et zhuyin · Raccourci"
   },
+  "welcomeHeroTagsAndroid": {
+    "message": "Pages · Sous-titres · Pinyin et zhuyin"
+  },
   "welcomeStep1Title": {
     "message": "Ouvrez le menu des extensions"
   },
   "welcomeStep1Body": {
     "message": "Les extensions se cachent derrière la pièce de puzzle, à droite de la barre d’adresse. Un clic ouvre la liste."
+  },
+  "welcomeStep1BodyAndroid": {
+    "message": "Firefox pour Android range les extensions dans son menu. Ouvrez le menu, puis choisissez Extensions."
+  },
+  "welcomeMenuExtensions": {
+    "message": "Extensions"
   },
   "welcomeMockTab": {
     "message": "Premiers pas"
@@ -337,6 +346,12 @@
   },
   "welcomeStep2Body": {
     "message": "Trouvez $1 dans la liste et cliquez sur l’épingle à côté. Elle reste ensuite dans la barre d’outils."
+  },
+  "welcomeStep2TitleAndroid": {
+    "message": "Touchez « $1 »"
+  },
+  "welcomeStep2BodyAndroid": {
+    "message": "Choisissez $1 dans la liste : son panneau s’ouvre par-dessus la page que vous lisez."
   },
   "welcomePinBadge": {
     "message": "Épingler"

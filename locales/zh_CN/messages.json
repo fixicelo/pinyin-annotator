@@ -323,11 +323,20 @@
   "welcomeHeroTags": {
     "message": "网页标注 · 视频字幕 · 拼音与注音 · 快捷键"
   },
+  "welcomeHeroTagsAndroid": {
+    "message": "网页标注 · 视频字幕 · 拼音与注音"
+  },
   "welcomeStep1Title": {
     "message": "打开扩展程序菜单"
   },
   "welcomeStep1Body": {
     "message": "扩展程序收在地址栏右边的拼图菜单里，点一下拼图就会展开。"
+  },
+  "welcomeStep1BodyAndroid": {
+    "message": "Firefox Android 把扩展程序收在浏览器菜单里。打开菜单，再选“扩展程序”。"
+  },
+  "welcomeMenuExtensions": {
+    "message": "扩展程序"
   },
   "welcomeMockTab": {
     "message": "新手指南"
@@ -337,6 +346,12 @@
   },
   "welcomeStep2Body": {
     "message": "在列表里找到“$1”，点击右边的固定图标，它就会留在工具栏上。"
+  },
+  "welcomeStep2TitleAndroid": {
+    "message": "点选“$1”"
+  },
+  "welcomeStep2BodyAndroid": {
+    "message": "在列表里选择“$1”，它的面板会打开在正在阅读的页面上。"
   },
   "welcomePinBadge": {
     "message": "固定"

@@ -323,11 +323,20 @@
   "welcomeHeroTags": {
     "message": "Страницы · Субтитры · Пиньинь и чжуинь · Сочетание клавиш"
   },
+  "welcomeHeroTagsAndroid": {
+    "message": "Страницы · Субтитры · Пиньинь и чжуинь"
+  },
   "welcomeStep1Title": {
     "message": "Откройте меню расширений"
   },
   "welcomeStep1Body": {
     "message": "Расширения скрыты за значком пазла справа от адресной строки. Нажмите на него — откроется список."
+  },
+  "welcomeStep1BodyAndroid": {
+    "message": "В Firefox для Android расширения находятся в меню браузера. Откройте меню и выберите «Расширения»."
+  },
+  "welcomeMenuExtensions": {
+    "message": "Расширения"
   },
   "welcomeMockTab": {
     "message": "Первые шаги"
@@ -337,6 +346,12 @@
   },
   "welcomeStep2Body": {
     "message": "Найдите $1 в списке и нажмите на кнопку с булавкой рядом. С этого момента расширение останется на панели."
+  },
+  "welcomeStep2TitleAndroid": {
+    "message": "Нажмите «$1»"
+  },
+  "welcomeStep2BodyAndroid": {
+    "message": "Выберите «$1» в списке — панель расширения откроется поверх страницы, которую вы читаете."
   },
   "welcomePinBadge": {
     "message": "Закрепить"

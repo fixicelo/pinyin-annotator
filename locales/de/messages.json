@@ -323,11 +323,20 @@
   "welcomeHeroTags": {
     "message": "Seiten · Untertitel · Pinyin und Zhuyin · Tastenkombination"
   },
+  "welcomeHeroTagsAndroid": {
+    "message": "Seiten · Untertitel · Pinyin und Zhuyin"
+  },
   "welcomeStep1Title": {
     "message": "Erweiterungsmenü öffnen"
   },
   "welcomeStep1Body": {
     "message": "Erweiterungen liegen hinter dem Puzzleteil rechts neben der Adressleiste. Ein Klick öffnet die Liste."
+  },
+  "welcomeStep1BodyAndroid": {
+    "message": "Firefox für Android führt Erweiterungen im Browsermenü. Öffnen Sie das Menü und wählen Sie dort Erweiterungen."
+  },
+  "welcomeMenuExtensions": {
+    "message": "Erweiterungen"
   },
   "welcomeMockTab": {
     "message": "Erste Schritte"
@@ -337,6 +346,12 @@
   },
   "welcomeStep2Body": {
     "message": "„$1“ in der Liste suchen und daneben auf das Anheft-Symbol klicken. Danach bleibt sie in der Symbolleiste."
+  },
+  "welcomeStep2TitleAndroid": {
+    "message": "„$1“ antippen"
+  },
+  "welcomeStep2BodyAndroid": {
+    "message": "Wählen Sie $1 aus der Liste; das Bedienfeld öffnet sich über der Seite, die Sie gerade lesen."
   },
   "welcomePinBadge": {
     "message": "Anheften"

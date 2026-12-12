@@ -323,11 +323,20 @@
   "welcomeHeroTags": {
     "message": "Pagine · Sottotitoli · Pinyin e zhuyin · Scorciatoia"
   },
+  "welcomeHeroTagsAndroid": {
+    "message": "Pagine · Sottotitoli · Pinyin e zhuyin"
+  },
   "welcomeStep1Title": {
     "message": "Apri il menu delle estensioni"
   },
   "welcomeStep1Body": {
     "message": "Le estensioni stanno dietro il pezzo di puzzle a destra della barra degli indirizzi. Un clic apre l’elenco."
+  },
+  "welcomeStep1BodyAndroid": {
+    "message": "Firefox per Android tiene le estensioni nel menu. Apri il menu e scegli Estensioni."
+  },
+  "welcomeMenuExtensions": {
+    "message": "Estensioni"
   },
   "welcomeMockTab": {
     "message": "Per iniziare"
@@ -337,6 +346,12 @@
   },
   "welcomeStep2Body": {
     "message": "Trova $1 nell’elenco e fai clic sulla puntina accanto. Da quel momento resta nella barra degli strumenti."
+  },
+  "welcomeStep2TitleAndroid": {
+    "message": "Tocca «$1»"
+  },
+  "welcomeStep2BodyAndroid": {
+    "message": "Scegli $1 nell’elenco; il suo pannello si apre sopra la pagina che stai leggendo."
   },
   "welcomePinBadge": {
     "message": "Fissa"

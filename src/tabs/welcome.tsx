@@ -34,10 +34,12 @@ import {
   t,
   useI18n
 } from "~lib/i18n"
+import { isFirefoxAndroid } from "~lib/platform"
 import { useCommandShortcut } from "~lib/use-command-shortcut"
 import { convertTextContentToHtml } from "~util"
 
 import { BrowserMock, Pointer } from "../components/browser-mock"
+import { MobileBrowserMock } from "../components/mobile-browser-mock"
 import { openOptionsPage } from "../popup/openOptionsPage"
 import PopupView from "../popup/PopupView"
 
@@ -132,6 +134,10 @@ async function closeGuide() {
  */
 function Welcome() {
   useI18n()
+  const onFirefoxAndroid = useMemo(
+    () => isFirefoxAndroid(navigator.userAgent),
+    []
+  )
   const [uiLanguage, setUiLanguage] = useStorage<string>(
     StorageKey.uiLanguage,
     ""
@@ -273,6 +279,18 @@ function Welcome() {
     icon: CHINESE_FIND_ICON,
     label: CHINESE_FIND_NAME
   }
+  const heroTags = onFirefoxAndroid
+    ? t("welcomeHeroTagsAndroid")
+    : t("welcomeHeroTags")
+  const step1Body = onFirefoxAndroid
+    ? t("welcomeStep1BodyAndroid")
+    : t("welcomeStep1Body")
+  const step2Title = onFirefoxAndroid
+    ? t("welcomeStep2TitleAndroid", t("welcomeBrand"))
+    : t("welcomeStep2Title", t("welcomeBrand"))
+  const step2Body = onFirefoxAndroid
+    ? t("welcomeStep2BodyAndroid", t("welcomeBrand"))
+    : t("welcomeStep2Body", t("welcomeBrand"))
   const shortcutParts = shortcut ? shortcut.split("+") : []
 
   // Clicking a window moves on to the step below it.
@@ -283,8 +301,131 @@ function Welcome() {
       block: "center"
     })
 
+  /** The live demonstration, shared by the desktop and the Android window. */
+  const demoContent = (
+    <>
+      <div className="mock-page-text">
+        <p>{t("welcomeStep3Body", t("buttonAnnotate"))}</p>
+      </div>
+      <article className="mock-article">
+        {isAnnotated ? (
+          <h3
+            className="mock-article-title"
+            dangerouslySetInnerHTML={{ __html: titleHtml }}
+          />
+        ) : (
+          <h3 className="mock-article-title">{ARTICLE_TITLE}</h3>
+        )}
+        <div className="mock-article-rule" aria-hidden="true"></div>
+        {isAnnotated ? (
+          <>
+            <div
+              className="demo-sample is-annotated"
+              dangerouslySetInnerHTML={{ __html: pageHtml }}
+            />
+            <div
+              className="demo-sample is-annotated"
+              dangerouslySetInnerHTML={{
+                __html: pageSecondLineHtml
+              }}
+            />
+          </>
+        ) : (
+          <>
+            <div className="demo-sample">{PAGE_SAMPLE}</div>
+            <div className="demo-sample">{PAGE_SAMPLE_SECOND_LINE}</div>
+          </>
+        )}
+      </article>
+      <div className="caption-stage">
+        {isAnnotated ? (
+          <span
+            key={captionIndex}
+            className="caption-cue"
+            dangerouslySetInnerHTML={{
+              __html: captionHtml[captionIndex]
+            }}
+          />
+        ) : (
+          <span key={captionIndex} className="caption-cue">
+            {CAPTION_SAMPLES[captionIndex]}
+          </span>
+        )}
+      </div>
+      <div className="popup-mock" data-popup-mock="" ref={popupHostRef}>
+        {popupRoot &&
+          createPortal(
+            <>
+              {/* The popup's own tokens and styles, scoped to the host:
+                  :root matches nothing inside a shadow root. */}
+              {/* The popup's design system as written: its `:root` token
+                  blocks match nothing inside a shadow root, so the tokens
+                  inherit from the page and the popup follows the theme
+                  this page is already in. */}
+              <style>{designSystemCss}</style>
+              <style>{popupCss.replace(/@import[^;]+;/g, "")}</style>
+              <style>{`
+                .actions .btn-primary {
+                  position: relative;
+                }
+                .is-inviting .actions .btn-primary::after {
+                  content: "";
+                  position: absolute;
+                  inset: 0;
+                  border-radius: var(--border-radius-base);
+                  border: 2px solid var(--primary-color);
+                  pointer-events: none;
+                  animation: converge 1.8s ease-out infinite;
+                }
+                @keyframes converge {
+                  0% { transform: scale(1.18); opacity: 0; }
+                  30% { opacity: 1; }
+                  100% { transform: scale(1); opacity: 0; }
+                }
+                @media (prefers-reduced-motion: reduce) {
+                  .is-inviting .actions .btn-primary::after {
+                    animation: none;
+                  }
+                }
+                /* The Android popup fills the width it is given, the way the
+                   real popup does there; 420px would be clipped on a phone. */
+                .is-mobile .popup {
+                  width: 100%;
+                  padding: 16px;
+                  gap: 14px;
+                  border: 1px solid var(--border-color, #e5e7eb);
+                  border-radius: 14px;
+                }
+                @media (max-width: 620px) {
+                  .popup {
+                    width: 100%;
+                    padding: 16px;
+                    gap: 14px;
+                    border: 1px solid var(--border-color, #e5e7eb);
+                    border-radius: 14px;
+                  }
+                }
+              `}</style>
+              <div className={onFirefoxAndroid ? "is-mobile" : ""}>
+                <PopupView
+                  isAnnotated={isAnnotated}
+                  tabStatus={TabStatus.Available}
+                  shortcut={onFirefoxAndroid ? "" : shortcut}
+                  onRefresh={() => {}}
+                  onOpenOptions={() => void openOptionsPage()}
+                  communicateWithContentScript={driveDemo}
+                />
+              </div>
+            </>,
+            popupRoot
+          )}
+      </div>
+    </>
+  )
+
   return (
-    <main className="onboarding-shell">
+    <main
+      className={`onboarding-shell${onFirefoxAndroid ? " is-android" : ""}`}>
       <style>{`
         .demo-sample, .caption-cue, .mini-annotated {
           ruby-position: ${rubyPosition};
@@ -309,7 +450,7 @@ function Welcome() {
         <div>
           <h1>{t("welcomeBrand")}</h1>
           <p>{t("welcomeTagline")}</p>
-          <p className="hero-tags">{t("welcomeHeroTags")}</p>
+          <p className="hero-tags">{heroTags}</p>
         </div>
         <div className="onboarding-lang">
           <select
@@ -337,17 +478,29 @@ function Welcome() {
             <span className="step-number">1</span>
             <h2>{t("welcomeStep1Title")}</h2>
           </header>
-          <BrowserMock
-            mode="puzzle"
-            tab={t("welcomeMockTab")}
-            url="github.com/fixicelo/pinyin-annotator"
-            href={REPO_URL}
-            onAdvance={() => advanceFrom(0)}
-            promo={chineseFindPromo}>
-            <div className="mock-page-text">
-              <p>{t("welcomeStep1Body")}</p>
-            </div>
-          </BrowserMock>
+          {onFirefoxAndroid ? (
+            <MobileBrowserMock
+              mode="menu"
+              url="github.com/fixicelo/pinyin-annotator"
+              href={REPO_URL}
+              onAdvance={() => advanceFrom(0)}>
+              <div className="mock-page-text">
+                <p>{step1Body}</p>
+              </div>
+            </MobileBrowserMock>
+          ) : (
+            <BrowserMock
+              mode="puzzle"
+              tab={t("welcomeMockTab")}
+              url="github.com/fixicelo/pinyin-annotator"
+              href={REPO_URL}
+              onAdvance={() => advanceFrom(0)}
+              promo={chineseFindPromo}>
+              <div className="mock-page-text">
+                <p>{step1Body}</p>
+              </div>
+            </BrowserMock>
+          )}
         </article>
 
         <article
@@ -357,57 +510,72 @@ function Welcome() {
           }}>
           <header className="step-head">
             <span className="step-number">2</span>
-            <h2>{t("welcomeStep2Title", t("welcomeBrand"))}</h2>
+            <h2>{step2Title}</h2>
           </header>
-          <BrowserMock
-            mode="menu"
-            tab={t("welcomeMockTab")}
-            url="github.com/fixicelo/pinyin-annotator"
-            href={REPO_URL}
-            onAdvance={() => advanceFrom(1)}
-            promo={chineseFindPromo}>
-            <div className="mock-page-text">
-              <p>{t("welcomeStep2Body", t("welcomeBrand"))}</p>
-            </div>
-            <div className="ext-menu">
-              <a
-                className="ext-row ext-row-link"
-                data-store-link=""
-                data-chrome={CHINESE_FIND_STORES.chrome}
-                data-edge={CHINESE_FIND_STORES.edge}
-                data-firefox={CHINESE_FIND_STORES.firefox}
-                data-icon={CHINESE_FIND_ICON}
-                href={chineseFindHref}
-                target="_blank"
-                rel="noopener"
-                aria-label={t("welcomePromoAria", CHINESE_FIND_NAME)}>
-                <img
-                  className="ext-icon store-icon"
-                  src={CHINESE_FIND_ICON}
-                  alt=""
-                />
-                <span className="ext-name">{CHINESE_FIND_NAME}</span>
-                <span className="ext-pin is-pinned" aria-hidden="true">
-                  {PIN_FILLED}
-                </span>
-              </a>
-              <div className="ext-row is-active" aria-hidden="true">
-                <img className="ext-icon" src={iconUrl} alt="" />
-                <span className="ext-name">{t("welcomeBrand")}</span>
-                <span className="ext-pin is-target" data-cursor="">
-                  {PIN_OUTLINE}
-                  <span className="mock-badge" aria-hidden="true">
-                    {t("welcomePinBadge")}
+          {onFirefoxAndroid ? (
+            <MobileBrowserMock
+              mode="extensions"
+              url="github.com/fixicelo/pinyin-annotator"
+              href={REPO_URL}
+              onAdvance={() => advanceFrom(1)}
+              promo={chineseFindPromo}>
+              <div className="mock-page-text">
+                <p>{step2Body}</p>
+              </div>
+            </MobileBrowserMock>
+          ) : (
+            <BrowserMock
+              mode="menu"
+              tab={t("welcomeMockTab")}
+              url="github.com/fixicelo/pinyin-annotator"
+              href={REPO_URL}
+              onAdvance={() => advanceFrom(1)}
+              promo={chineseFindPromo}>
+              <div className="mock-page-text">
+                <p>{step2Body}</p>
+              </div>
+              <div className="ext-menu">
+                <a
+                  className="ext-row ext-row-link"
+                  data-store-link=""
+                  data-chrome={CHINESE_FIND_STORES.chrome}
+                  data-edge={CHINESE_FIND_STORES.edge}
+                  data-firefox={CHINESE_FIND_STORES.firefox}
+                  data-icon={CHINESE_FIND_ICON}
+                  href={chineseFindHref}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={t("welcomePromoAria", CHINESE_FIND_NAME)}>
+                  <img
+                    className="ext-icon store-icon"
+                    src={CHINESE_FIND_ICON}
+                    alt=""
+                  />
+                  <span className="ext-name">{CHINESE_FIND_NAME}</span>
+                  <span className="ext-pin is-pinned" aria-hidden="true">
+                    {PIN_FILLED}
                   </span>
-                  <Pointer />
-                </span>
+                </a>
+                <div className="ext-row is-active" aria-hidden="true">
+                  <img className="ext-icon" src={iconUrl} alt="" />
+                  <span className="ext-name">{t("welcomeBrand")}</span>
+                  <span className="ext-pin is-target" data-cursor="">
+                    {PIN_OUTLINE}
+                    <span className="mock-badge" aria-hidden="true">
+                      {t("welcomePinBadge")}
+                    </span>
+                    <Pointer />
+                  </span>
+                </div>
+                <div className="ext-menu-sep" aria-hidden="true"></div>
+                <div className="ext-row manage" aria-hidden="true">
+                  <span className="ext-name">
+                    {t("welcomeManageExtensions")}
+                  </span>
+                </div>
               </div>
-              <div className="ext-menu-sep" aria-hidden="true"></div>
-              <div className="ext-row manage" aria-hidden="true">
-                <span className="ext-name">{t("welcomeManageExtensions")}</span>
-              </div>
-            </div>
-          </BrowserMock>
+            </BrowserMock>
+          )}
         </article>
 
         <article
@@ -419,111 +587,23 @@ function Welcome() {
             <span className="step-number">3</span>
             <h2>{t("welcomeStep3Title", t("buttonAnnotate"))}</h2>
           </header>
-          <BrowserMock
-            mode="popup"
-            tab={t("welcomeMockTab")}
-            url="github.com/fixicelo/pinyin-annotator"
-            href={REPO_URL}
-            promo={chineseFindPromo}>
-            <div className="mock-page-text">
-              <p>{t("welcomeStep3Body", t("buttonAnnotate"))}</p>
-            </div>
-            <article className="mock-article">
-              {isAnnotated ? (
-                <h3
-                  className="mock-article-title"
-                  dangerouslySetInnerHTML={{ __html: titleHtml }}
-                />
-              ) : (
-                <h3 className="mock-article-title">{ARTICLE_TITLE}</h3>
-              )}
-              <div className="mock-article-rule" aria-hidden="true"></div>
-              {isAnnotated ? (
-                <>
-                  <div
-                    className="demo-sample is-annotated"
-                    dangerouslySetInnerHTML={{ __html: pageHtml }}
-                  />
-                  <div
-                    className="demo-sample is-annotated"
-                    dangerouslySetInnerHTML={{
-                      __html: pageSecondLineHtml
-                    }}
-                  />
-                </>
-              ) : (
-                <>
-                  <div className="demo-sample">{PAGE_SAMPLE}</div>
-                  <div className="demo-sample">{PAGE_SAMPLE_SECOND_LINE}</div>
-                </>
-              )}
-            </article>
-            <div className="caption-stage">
-              {isAnnotated ? (
-                <span
-                  key={captionIndex}
-                  className="caption-cue"
-                  dangerouslySetInnerHTML={{
-                    __html: captionHtml[captionIndex]
-                  }}
-                />
-              ) : (
-                <span key={captionIndex} className="caption-cue">
-                  {CAPTION_SAMPLES[captionIndex]}
-                </span>
-              )}
-            </div>
-            <div className="popup-mock" data-popup-mock="" ref={popupHostRef}>
-              {popupRoot &&
-                createPortal(
-                  <>
-                    {/* The popup's own tokens and styles, scoped to the host:
-                        :root matches nothing inside a shadow root. */}
-                    {/* The popup's design system as written: its `:root` token
-                        blocks match nothing inside a shadow root, so the tokens
-                        inherit from the page and the popup follows the theme
-                        this page is already in. */}
-                    <style>{designSystemCss}</style>
-                    <style>{popupCss.replace(/@import[^;]+;/g, "")}</style>
-                    <style>{`
-                      .actions .btn-primary {
-                        position: relative;
-                      }
-                      .is-inviting .actions .btn-primary::after {
-                        content: "";
-                        position: absolute;
-                        inset: 0;
-                        border-radius: var(--border-radius-base);
-                        border: 2px solid var(--primary-color);
-                        pointer-events: none;
-                        animation: converge 1.8s ease-out infinite;
-                      }
-                      @keyframes converge {
-                        0% { transform: scale(1.18); opacity: 0; }
-                        30% { opacity: 1; }
-                        100% { transform: scale(1); opacity: 0; }
-                      }
-                      @media (prefers-reduced-motion: reduce) {
-                        .is-inviting .actions .btn-primary::after {
-                          animation: none;
-                        }
-                      }
-                    `}</style>
-                    <div className={isAnnotated ? "" : "is-inviting"}>
-                      <PopupView
-                        isAnnotated={isAnnotated}
-                        tabStatus={TabStatus.Available}
-                        shortcut={shortcut}
-                        onRefresh={() => {}}
-                        onOpenOptions={() => void openOptionsPage()}
-                        communicateWithContentScript={driveDemo}
-                      />
-                    </div>
-                  </>,
-                  popupRoot
-                )}
-            </div>
-          </BrowserMock>
+          {onFirefoxAndroid ? (
+            <MobileBrowserMock
+              mode="popup"
+              url="github.com/fixicelo/pinyin-annotator"
+              href={REPO_URL}>
+              {demoContent}
+            </MobileBrowserMock>
+          ) : (
+            <BrowserMock
+              mode="popup"
+              tab={t("welcomeMockTab")}
+              url="github.com/fixicelo/pinyin-annotator"
+              href={REPO_URL}
+              promo={chineseFindPromo}>
+              {demoContent}
+            </BrowserMock>
+          )}
         </article>
       </section>
 
@@ -558,36 +638,43 @@ function Welcome() {
             </div>
           </article>
 
-          <article className="feature-card">
-            <h3>{t("welcomeCardShortcutTitle")}</h3>
-            <p>{t("welcomeCardShortcutBody")}</p>
-            <div className="mini-demo">
-              <div className="ctx-mock">
-                <div className="ctx-menu">
-                  <div className="ctx-item is-muted">{t("welcomeCtxBack")}</div>
-                  <div className="ctx-item is-muted">
-                    {t("welcomeCtxReload")}
-                  </div>
-                  <div className="ctx-sep"></div>
-                  {/* The extension adds one item, under its own icon. */}
-                  <div className="ctx-item is-active">
-                    <img className="ctx-icon" src={iconUrl} alt="" />
-                    <span>{t("contextMenuToggle")}</span>
+          {/* Firefox for Android has neither a hardware shortcut nor a
+              right-click menu, so this card would describe two gestures the
+              reader cannot make. */}
+          {!onFirefoxAndroid && (
+            <article className="feature-card">
+              <h3>{t("welcomeCardShortcutTitle")}</h3>
+              <p>{t("welcomeCardShortcutBody")}</p>
+              <div className="mini-demo">
+                <div className="ctx-mock">
+                  <div className="ctx-menu">
+                    <div className="ctx-item is-muted">
+                      {t("welcomeCtxBack")}
+                    </div>
+                    <div className="ctx-item is-muted">
+                      {t("welcomeCtxReload")}
+                    </div>
+                    <div className="ctx-sep"></div>
+                    {/* The extension adds one item, under its own icon. */}
+                    <div className="ctx-item is-active">
+                      <img className="ctx-icon" src={iconUrl} alt="" />
+                      <span>{t("contextMenuToggle")}</span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <p className="mini-shortcut">
-              <span>{t("welcomeShortcutLabel")}</span>
-              <span className="mini-shortcut-keys">
-                {shortcutParts.length > 0 ? (
-                  shortcutParts.map((part) => <kbd key={part}>{part}</kbd>)
-                ) : (
-                  <kbd>{t("welcomeShortcutUnset")}</kbd>
-                )}
-              </span>
-            </p>
-          </article>
+              <p className="mini-shortcut">
+                <span>{t("welcomeShortcutLabel")}</span>
+                <span className="mini-shortcut-keys">
+                  {shortcutParts.length > 0 ? (
+                    shortcutParts.map((part) => <kbd key={part}>{part}</kbd>)
+                  ) : (
+                    <kbd>{t("welcomeShortcutUnset")}</kbd>
+                  )}
+                </span>
+              </p>
+            </article>
+          )}
 
           <article className="feature-card">
             <h3>{t("welcomeCardPolyphoneTitle")}</h3>

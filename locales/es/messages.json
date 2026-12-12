@@ -323,11 +323,20 @@
   "welcomeHeroTags": {
     "message": "Páginas · Subtítulos · Pinyin y zhuyin · Atajo"
   },
+  "welcomeHeroTagsAndroid": {
+    "message": "Páginas · Subtítulos · Pinyin y zhuyin"
+  },
   "welcomeStep1Title": {
     "message": "Abre el menú de extensiones"
   },
   "welcomeStep1Body": {
     "message": "Las extensiones están detrás del icono de puzzle, a la derecha de la barra de direcciones. Al hacer clic se abre la lista."
+  },
+  "welcomeStep1BodyAndroid": {
+    "message": "Firefox para Android guarda las extensiones en su menú. Abre el menú y elige Extensiones."
+  },
+  "welcomeMenuExtensions": {
+    "message": "Extensiones"
   },
   "welcomeMockTab": {
     "message": "Primeros pasos"
@@ -337,6 +346,12 @@
   },
   "welcomeStep2Body": {
     "message": "Busca $1 en la lista y haz clic en el alfiler que hay a su lado. A partir de entonces se queda en la barra de herramientas."
+  },
+  "welcomeStep2TitleAndroid": {
+    "message": "Toca «$1»"
+  },
+  "welcomeStep2BodyAndroid": {
+    "message": "Elige $1 en la lista; su panel se abre sobre la página que estás leyendo."
   },
   "welcomePinBadge": {
     "message": "Fijar"
