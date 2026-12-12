@@ -261,11 +261,16 @@ export class Annotator {
     this.isObserverEnabled = updatedPreferences.observerEnabled
     this.autoAnnotate = updatedPreferences.autoAnnotate
 
-    const rawIgnored = storedPreferences.ignoredNodes
-    this.cachedIgnoredNodes =
-      rawIgnored.length === 0
+    // A list the user has touched wins as-is; the defaults are only what the
+    // box starts with. The annotator's own markup is always skipped, or it
+    // would re-annotate its own output.
+    const ignored = new Set(
+      storedPreferences.ignoredNodes.length === 0
         ? DEFAULT_IGNORED_NODES
-        : [...rawIgnored, TAG_NAME.toUpperCase()]
+        : storedPreferences.ignoredNodes
+    )
+    ignored.add(TAG_NAME.toUpperCase())
+    this.cachedIgnoredNodes = [...ignored]
   }
 
   private updateStyle(

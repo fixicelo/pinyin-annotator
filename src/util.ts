@@ -43,8 +43,8 @@ export function containsChinese(text: string): boolean {
 /**
  * Collects the text nodes under `root` that hold Han characters and belong to
  * the annotator, including `root` itself when it is a text node. The ignored
- * node names come from the caller, which merges the user's preferences with the
- * extension's own defaults.
+ * node names are the caller's list of element names to skip; the annotator's
+ * own markup is skipped regardless of that list.
  */
 export const findTextNodesWithContent = (
   root: Node,

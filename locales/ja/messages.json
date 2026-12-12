@@ -231,6 +231,10 @@
     "message": "TEXTAREA,CODE,PRE,KBD,INPUT",
     "description": "オプション：無視する要素テキストエリアのプレースホルダー。"
   },
+  "optionsSkipReset": {
+    "message": "デフォルトに戻す",
+    "description": "Options: restore the default skipped elements."
+  },
   "notificationSaved": {
     "message": "保存しました",
     "description": "オプション：保存通知。"

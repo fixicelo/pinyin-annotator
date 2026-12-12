@@ -231,6 +231,10 @@
     "message": "TEXTAREA,CODE,PRE,KBD,INPUT",
     "description": "Optionen: Platzhalter des Textbereichs für ignorierte Elemente."
   },
+  "optionsSkipReset": {
+    "message": "Standard wiederherstellen",
+    "description": "Options: restore the default skipped elements."
+  },
   "notificationSaved": {
     "message": "Gespeichert",
     "description": "Optionen: Speichern-Benachrichtigung."

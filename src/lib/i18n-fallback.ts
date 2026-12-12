@@ -67,6 +67,7 @@ export const i18nFallback: Record<string, string> = {
   optionsSkipDesc:
     "HTML tags to skip when annotating. Comma-separated, uppercase.",
   optionsSkipPlaceholder: "TEXTAREA,CODE,PRE,KBD,INPUT",
+  optionsSkipReset: "Restore defaults",
   notificationSaved: "Saved",
   optionsReportBug: "Report a bug",
   optionsReplayGuide: "Show the guide again",

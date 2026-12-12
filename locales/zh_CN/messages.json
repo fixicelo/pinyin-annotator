@@ -231,6 +231,10 @@
     "message": "TEXTAREA,CODE,PRE,KBD,INPUT",
     "description": "选项：忽略元素文本框占位符。"
   },
+  "optionsSkipReset": {
+    "message": "恢复默认",
+    "description": "Options: restore the default skipped elements."
+  },
   "notificationSaved": {
     "message": "已保存",
     "description": "选项：保存通知。"

@@ -231,6 +231,10 @@
     "message": "TEXTAREA,CODE,PRE,KBD,INPUT",
     "description": "Opciones: marcador de posición del área de texto de elementos omitidos."
   },
+  "optionsSkipReset": {
+    "message": "Restaurar valores predeterminados",
+    "description": "Options: restore the default skipped elements."
+  },
   "notificationSaved": {
     "message": "Guardado",
     "description": "Opciones: notificación de guardado."

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react"
 import { useStorage } from "@plasmohq/storage/hook"
 
 import {
+  DEFAULT_IGNORED_NODES,
   NON_CHINESE_CLASS,
   PREDEFINED_DICT_LINK,
   PronunciationSystem,
@@ -66,8 +67,10 @@ function Options() {
     StorageKey.ignoredNodes,
     []
   )
+  // The defaults are shown in the box rather than hidden in the extension, so
+  // a user can see what is skipped and delete the entries they do not want.
   const [ignoredNodesInput, setIgnoredNodesInput] = useState(
-    ignoredNodes.join(",")
+    (ignoredNodes.length > 0 ? ignoredNodes : DEFAULT_IGNORED_NODES).join(",")
   )
   const [prevIgnoredNodes, setPrevIgnoredNodes] = useState(ignoredNodes)
   if (ignoredNodes !== prevIgnoredNodes) {
@@ -219,6 +222,12 @@ function Options() {
     const newIgnoredNodesInput = event.target.value.trim().toUpperCase()
     setIgnoredNodesInput(newIgnoredNodesInput)
     debouncedSetIgnoredNodes(newIgnoredNodesInput)
+  }
+
+  const restoreDefaultIgnoredNodes = () => {
+    const defaults = DEFAULT_IGNORED_NODES.join(",")
+    setIgnoredNodesInput(defaults)
+    debouncedSetIgnoredNodes(defaults)
   }
 
   const handleDictLinkToggle = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -682,6 +691,20 @@ function Options() {
                   placeholder={t("optionsSkipPlaceholder")}
                   style={{ minHeight: "80px" }}
                 />
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "flex-end",
+                    marginTop: "8px"
+                  }}>
+                  <button
+                    type="button"
+                    className="footer-link"
+                    style={{ fontSize: "12px" }}
+                    onClick={restoreDefaultIgnoredNodes}>
+                    {t("optionsSkipReset")}
+                  </button>
+                </div>
                 {notification && (
                   <div
                     className="alert alert-success"

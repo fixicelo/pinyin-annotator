@@ -231,6 +231,10 @@
     "message": "TEXTAREA,CODE,PRE,KBD,INPUT",
     "description": "Options : texte indicatif de la zone de texte des éléments ignorés."
   },
+  "optionsSkipReset": {
+    "message": "Rétablir les valeurs par défaut",
+    "description": "Options: restore the default skipped elements."
+  },
   "notificationSaved": {
     "message": "Enregistré",
     "description": "Options : notification d'enregistrement."

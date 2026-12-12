@@ -231,6 +231,10 @@
     "message": "TEXTAREA,CODE,PRE,KBD,INPUT",
     "description": "Параметры: образец текстовой области игнорируемых элементов."
   },
+  "optionsSkipReset": {
+    "message": "Сбросить к настройкам по умолчанию",
+    "description": "Options: restore the default skipped elements."
+  },
   "notificationSaved": {
     "message": "Сохранено",
     "description": "Параметры: уведомление о сохранении."

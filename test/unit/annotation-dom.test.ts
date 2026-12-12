@@ -249,6 +249,12 @@ describe("findTextNodesWithContent", () => {
     )
   })
 
+  it("skips its own markup even when the list does not name it", () => {
+    const container = annotate("你好")
+
+    expect(findTextNodesWithContent(container, ["DIV"])).toEqual([])
+  })
+
   it("skips text the page itself owns", () => {
     const container = document.createElement("div")
 
