@@ -42,10 +42,24 @@ for (const [lo, hi] of RANGES) {
     }
     if (!simplified || simplified === char) continue
     if (seen.has(char)) continue
+    // The generated table is one string indexed by UTF-16 code unit, so a
+    // character outside the BMP (two code units) would shift every pair after
+    // it. Fail loudly instead of writing a table that silently misreads.
+    if (char.length !== 1 || simplified.length !== 1) {
+      throw new Error(
+        `non-BMP mapping ${char} -> ${simplified}: the table is indexed by code unit`
+      )
+    }
     seen.add(char)
     from.push(char)
     to.push(simplified)
   }
+}
+
+// The generated table is a concatenation of the pairs, so the two lengths have
+// to agree exactly.
+if (from.join("").length !== from.length) {
+  throw new Error("a mapped character occupies more than one UTF-16 code unit")
 }
 
 // Sanity checks: the table must be unambiguous and every mapping must be a
