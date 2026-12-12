@@ -247,7 +247,7 @@ export class Annotator {
       toneType: updatedPreferences.toneType,
       pronunciationSystem: updatedPreferences.pronunciationSystem
     }
-    this.isObserverEnabled = updatedPreferences.observerEnabled
+    this.setObserverEnabled(updatedPreferences.observerEnabled)
     this.autoAnnotate = updatedPreferences.autoAnnotate
 
     // A list the user has touched wins as-is; the defaults are only what the
@@ -260,6 +260,30 @@ export class Annotator {
     )
     ignored.add(TAG_NAME.toUpperCase())
     this.cachedIgnoredNodes = [...ignored]
+  }
+
+  /**
+   * Applies the Monitor setting to the observer itself. Turning it off
+   * disconnects rather than letting the observer keep recording mutations the
+   * annotator will ignore, and turning it on re-attaches to a page that was
+   * annotated while no observer was attached.
+   */
+  private setObserverEnabled(enabled: boolean) {
+    if (this.isObserverEnabled === enabled) {
+      return
+    }
+    this.isObserverEnabled = enabled
+
+    if (!enabled) {
+      this.mutationObserver.disconnect()
+      this.mutationBatcher.cancel()
+      return
+    }
+
+    const target = this.getObservationTarget()
+    if (target && isAnnotated(target)) {
+      this.mutationObserver.observe(target, this.observerOptions)
+    }
   }
 
   private updateStyle(
@@ -450,9 +474,7 @@ export class Annotator {
     [UserAction.Clear]: () => {
       this.annotationVersion++
       this.mutationBatcher.cancel()
-      if (this.isObserverEnabled) {
-        this.mutationObserver.disconnect()
-      }
+      this.mutationObserver.disconnect()
       const target = this.getObservationTarget()
       if (target) {
         clearAnnotation(target)
