@@ -31,6 +31,7 @@ import {
 import { buildCaptionBackdropCss } from "~lib/caption-styles"
 import { reportFrameStatus } from "~lib/frame-status"
 import { createMutationBatcher } from "~lib/mutation-batcher"
+import { collectMutationRoots } from "~lib/mutation-roots"
 import { loadUserPreferences, saveUserPreferences } from "~lib/user-preferences"
 import {
   backdropHostFor,
@@ -73,9 +74,9 @@ export class Annotator {
     childList: true,
     subtree: true
   }
-  private mutationBatcher = createMutationBatcher((mutations, version) =>
-    this.processDOMMutations(mutations, version)
-  )
+  private mutationBatcher = createMutationBatcher((mutations, version) => {
+    void this.processDOMMutations(mutations, version)
+  })
   private lastAppliedStyleKey = ""
 
   constructor() {
@@ -152,7 +153,7 @@ export class Annotator {
     return document.querySelector("body")
   }
 
-  private processDOMMutations(
+  private async processDOMMutations(
     mutationsList: MutationRecord[],
     version: number
   ) {
@@ -160,24 +161,11 @@ export class Annotator {
       return
     }
 
-    for (const mutation of mutationsList) {
-      switch (mutation.type) {
-        case "childList":
-          for (const node of mutation.addedNodes) {
-            if (TAG_NAME.toUpperCase() === node.nodeName) {
-              continue
-            }
-            this.processNodes(node, this.htmlOptions, version)
-          }
-          break
-        case "characterData":
-          this.processNodes(
-            mutation.target.parentElement,
-            this.htmlOptions,
-            version
-          )
-          break
-      }
+    // Walks run one after another: two overlapping sweeps would interleave
+    // reads with each other's writes and force the style flush that the
+    // read/write split in processNodes exists to avoid.
+    for (const root of collectMutationRoots(mutationsList)) {
+      await this.processNodes(root, this.htmlOptions, version)
     }
   }
 
