@@ -262,6 +262,8 @@ const PINYIN_FINALS: Record<string, string> = {
   un: "ㄨㄣ",
   uang: "ㄨㄤ",
   ong: "ㄨㄥ",
+  // pinyin-pro writes the ü of jue/que/xue as a plain u, unlike nüe/lüe.
+  ue: "ㄩㄝ",
   üe: "ㄩㄝ",
   ün: "ㄩㄣ",
   üan: "ㄩㄢ",
@@ -275,7 +277,10 @@ const SYLLABIC_CONSONANTS: Record<string, string> = {
   ri: "ㄖ",
   zi: "ㄗ",
   ci: "ㄘ",
-  si: "ㄙ"
+  si: "ㄙ",
+  // 嗯 is written ng in pinyin; without an entry the initial ㄋ wins and the
+  // nasal is lost.
+  ng: "ㄥ"
 }
 
 const ZERO_INITIAL_FORMS: Record<string, string> = {

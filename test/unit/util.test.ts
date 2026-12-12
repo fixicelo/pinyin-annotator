@@ -60,6 +60,19 @@ describe("pinyinToZhuyin", () => {
     expect(pinyinToZhuyin("lv4")).toBe("ㄌㄩˋ")
     expect(pinyinToZhuyin("jv4")).toBe("ㄐㄩˋ")
   })
+
+  it("keeps the üe final of j/q/x syllables", () => {
+    // pinyin-pro spells these jue/que/xue, so a plain-u final is all there is.
+    expect(pinyinToZhuyin("jue2")).toBe("ㄐㄩㄝˊ")
+    expect(pinyinToZhuyin("que4")).toBe("ㄑㄩㄝˋ")
+    expect(pinyinToZhuyin("xue2")).toBe("ㄒㄩㄝˊ")
+    expect(pinyinToZhuyin("nüe4")).toBe("ㄋㄩㄝˋ")
+    expect(pinyinToZhuyin("lüe4")).toBe("ㄌㄩㄝˋ")
+  })
+
+  it("reads the syllabic nasal of 嗯", () => {
+    expect(pinyinToZhuyin("ng4")).toBe("ㄥˋ")
+  })
 })
 
 describe("convertTextContentToHtml", () => {
@@ -105,6 +118,14 @@ describe("convertTextContentToHtml", () => {
     })
     expect(html).toContain('<rt class="py-pinyin-item">ㄋㄧˇ</rt>')
     expect(html).toContain('<rt class="py-pinyin-item">ㄏㄠˇ</rt>')
+  })
+
+  it("keeps the üe final end to end in zhuyin", () => {
+    const html = convertTextContentToHtml("決學", {
+      pronunciationSystem: PronunciationSystem.Zhuyin
+    })
+    expect(html).toContain('<rt class="py-pinyin-item">ㄐㄩㄝˊ</rt>')
+    expect(html).toContain('<rt class="py-pinyin-item">ㄒㄩㄝˊ</rt>')
   })
 
   it("wraps annotated characters in a dict link when configured", () => {
