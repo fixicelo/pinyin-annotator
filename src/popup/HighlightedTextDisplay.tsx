@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 
 import { useStorage } from "@plasmohq/storage/hook"
 
@@ -9,8 +9,7 @@ import {
   RESULT_CLASS,
   RubyPosition,
   StorageKey,
-  ToneType,
-  type HtmlOptions
+  ToneType
 } from "~constants"
 import {
   ANNOTATION_SCALE_DEFAULT,
@@ -165,8 +164,17 @@ const HighlightedTextDisplay = ({
   const resolvedScaleTextTogether =
     scaleTextTogetherOverride ??
     (scaleTextTogetherTouched ? scaleTextTogether : SCALE_TEXT_TOGETHER_DEFAULT)
-  const htmlOptions: HtmlOptions = { toneType, dictLink, pronunciationSystem }
-  const htmlString = convertTextContentToHtml(selectedText, htmlOptions)
+  // Every storage hook above re-renders this component; converting the whole
+  // preview again for a change that does not affect the reading is pure waste.
+  const htmlString = useMemo(
+    () =>
+      convertTextContentToHtml(selectedText, {
+        toneType,
+        dictLink,
+        pronunciationSystem
+      }),
+    [selectedText, toneType, dictLink, pronunciationSystem]
+  )
   const fontSizePx = 40
   const lineHeightPx = fontSizePx + 30
   const annotationFontSize = getAnnotationFontSizeEm(
