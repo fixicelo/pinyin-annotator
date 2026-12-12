@@ -284,6 +284,28 @@ describe("findTextNodesWithContent", () => {
       node
     ])
   })
+
+  it("finds the text node when it is itself the root", () => {
+    // A caption renderer that rewrites a cue in place -- `cue.textContent =
+    // "..."` -- makes MutationObserver report the new text node as the added
+    // node. A TreeWalker excludes its own root, so this used to collect nothing
+    // and leave every cue after the first unannotated.
+    const container = document.createElement("div")
+    const node = document.createTextNode("你好")
+    container.append(node)
+
+    expect(findTextNodesWithContent(node, DEFAULT_IGNORED_NODES)).toEqual([
+      node
+    ])
+  })
+
+  it("still rejects a text node root the annotator must not touch", () => {
+    const code = document.createElement("code")
+    const node = document.createTextNode("const 中文 = 1")
+    code.append(node)
+
+    expect(findTextNodesWithContent(node, DEFAULT_IGNORED_NODES)).toEqual([])
+  })
 })
 
 describe("reading context", () => {
@@ -339,6 +361,48 @@ describe("reading context", () => {
     document.body.appendChild(container)
 
     expect(annotateInPlace(container)).toEqual(["yīn", "yuè"])
+  })
+})
+
+describe("caption rewrites", () => {
+  /** Annotates from the node the mutation observer would hand over. */
+  function annotateRoot(root: Node) {
+    const contexts = createReadingContextCache()
+    for (const node of findTextNodesWithContent(root, DEFAULT_IGNORED_NODES)) {
+      const fragment = buildAnnotatedFragment(
+        node.textContent ?? "",
+        SYMBOL,
+        findReadingContext(node, contexts)
+      )
+      node.parentNode?.replaceChild(fragment, node)
+    }
+  }
+
+  const readings = (root: Element) =>
+    [...root.querySelectorAll("rt")].map((rt) => rt.textContent)
+
+  it("annotates a cue the player rewrote in place", () => {
+    const player = document.createElement("div")
+    const cue = document.createElement("span")
+    cue.style.display = "inline"
+    player.appendChild(cue)
+    document.body.appendChild(player)
+
+    cue.textContent = "第一句"
+    annotateRoot(cue)
+    expect(readings(cue)).toEqual(["dì", "yī", "jù"])
+
+    // The renderer replaces the cue's text rather than the cue itself, so the
+    // only node the mutation reports is the new text node.
+    cue.textContent = "第二句"
+    annotateRoot(cue.firstChild as Node)
+
+    expect(
+      [...cue.querySelectorAll(`pya.${CHINESE_CLASS}`)]
+        .map((node) => node.textContent)
+        .join("")
+    ).toBe("第二句")
+    expect(readings(cue)).toEqual(["dì", "èr", "jù"])
   })
 })
 

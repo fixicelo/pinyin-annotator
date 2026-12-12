@@ -42,8 +42,9 @@ export function containsChinese(text: string): boolean {
 
 /**
  * Collects the text nodes under `root` that hold Han characters and belong to
- * the annotator. The ignored node names come from the caller, which merges the
- * user's preferences with the extension's own defaults.
+ * the annotator, including `root` itself when it is a text node. The ignored
+ * node names come from the caller, which merges the user's preferences with the
+ * extension's own defaults.
  */
 export const findTextNodesWithContent = (
   root: Node,
@@ -55,34 +56,45 @@ export const findTextNodesWithContent = (
 
   const resolvedIgnoredNodes = ignoredNodes
 
-  const treeWalker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-    acceptNode: (node) => {
-      // A text node's parent is not always an element -- a document fragment or
-      // the document itself can hold one -- so parentNode is used rather than
-      // parentElement.
-      const parent = node.parentNode
-      if (parent && resolvedIgnoredNodes.includes(parent.nodeName)) {
-        return NodeFilter.FILTER_REJECT
-      }
-
-      if (node.parentElement?.closest(UNTOUCHABLE_CONTENT_SELECTOR)) {
-        return NodeFilter.FILTER_REJECT
-      }
-
-      // Check if node is inside our annotation structure (check immediate 3 levels up)
-      // This prevents re-processing while allowing AJAX-replaced content
-      let ancestor = node.parentElement
-      for (let depth = 0; depth < 3 && ancestor && ancestor !== root; depth++) {
-        if (ancestor.nodeName === TAG_NAME.toUpperCase()) {
-          return NodeFilter.FILTER_REJECT
-        }
-        ancestor = ancestor.parentElement
-      }
-
-      return containsChinese(node.textContent)
-        ? NodeFilter.FILTER_ACCEPT
-        : NodeFilter.FILTER_REJECT
+  const acceptNode = (node: Node): number => {
+    // A text node's parent is not always an element -- a document fragment or
+    // the document itself can hold one -- so parentNode is used rather than
+    // parentElement.
+    const parent = node.parentNode
+    if (parent && resolvedIgnoredNodes.includes(parent.nodeName)) {
+      return NodeFilter.FILTER_REJECT
     }
+
+    if (node.parentElement?.closest(UNTOUCHABLE_CONTENT_SELECTOR)) {
+      return NodeFilter.FILTER_REJECT
+    }
+
+    // Check if node is inside our annotation structure (check immediate 3 levels up)
+    // This prevents re-processing while allowing AJAX-replaced content
+    let ancestor = node.parentElement
+    for (let depth = 0; depth < 3 && ancestor && ancestor !== root; depth++) {
+      if (ancestor.nodeName === TAG_NAME.toUpperCase()) {
+        return NodeFilter.FILTER_REJECT
+      }
+      ancestor = ancestor.parentElement
+    }
+
+    return containsChinese(node.textContent)
+      ? NodeFilter.FILTER_ACCEPT
+      : NodeFilter.FILTER_REJECT
+  }
+
+  // A player that rewrites a cue in place -- `cue.textContent = "..."` -- makes
+  // the browser report a childList mutation whose added node is the new text
+  // node itself. A TreeWalker never returns its own root, so walking from that
+  // text node would find nothing and every cue after the first would stay
+  // unannotated. Test the root directly instead.
+  if (root.nodeType === Node.TEXT_NODE) {
+    return acceptNode(root) === NodeFilter.FILTER_ACCEPT ? [root] : []
+  }
+
+  const treeWalker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode
   })
 
   const nodes = []
