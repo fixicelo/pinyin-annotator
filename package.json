@@ -23,7 +23,8 @@
     "prepackage": "pnpm run verify",
     "build:all": "pnpm run verify && pnpm run clean && plasmo build --target=chrome-mv3 && plasmo build --target=firefox-mv3",
     "package:all": "pnpm run verify && pnpm run clean && plasmo build --target=chrome-mv3 && plasmo build --target=firefox-mv3 && plasmo package --target=chrome-mv3 && plasmo package --target=firefox-mv3",
-    "store:screenshots": "node scripts/store-screenshots.mjs"
+    "store:screenshots": "node scripts/store-screenshots.mjs",
+    "store:window": "node scripts/store-window-shot.mjs"
   },
   "repository": {
     "type": "git",
