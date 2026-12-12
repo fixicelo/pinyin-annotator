@@ -10,41 +10,40 @@ import {
 
 type StoredPreferences = UserPreferences & { ignoredNodes: string[] }
 
+const PREFERENCE_KEYS = [
+  StorageKey.toneType,
+  StorageKey.pronunciationSystem,
+  StorageKey.observerEnabled,
+  StorageKey.rubyPosition,
+  StorageKey.autoAnnotate,
+  StorageKey.annotationScale,
+  StorageKey.scaleTextTogether,
+  StorageKey.scaleTextTogetherTouched,
+  StorageKey.ignoredNodes
+]
+
 export async function loadUserPreferences(
   storage: Storage
 ): Promise<StoredPreferences> {
-  const [
-    toneType,
-    pronunciationSystem,
-    observerEnabled,
-    rubyPosition,
-    autoAnnotate,
-    annotationScale,
-    scaleTextTogether,
-    scaleTextTogetherTouched,
-    ignoredNodes
-  ] = await Promise.all([
-    storage.get<ToneType>(StorageKey.toneType),
-    storage.get<PronunciationSystem>(StorageKey.pronunciationSystem),
-    storage.get<boolean>(StorageKey.observerEnabled),
-    storage.get<RubyPosition>(StorageKey.rubyPosition),
-    storage.get<boolean>(StorageKey.autoAnnotate),
-    storage.get<number>(StorageKey.annotationScale),
-    storage.get<boolean>(StorageKey.scaleTextTogether),
-    storage.get<boolean>(StorageKey.scaleTextTogetherTouched),
-    storage.get<string[]>(StorageKey.ignoredNodes)
-  ])
+  // One read for the whole set: a content script starts in every frame of
+  // every page, and every extra storage round trip is another message to the
+  // extension process before the frame can decide to do nothing.
+  const stored = await storage.getMany(PREFERENCE_KEYS)
 
   return {
-    toneType,
-    pronunciationSystem,
-    observerEnabled,
-    rubyPosition,
-    autoAnnotate,
-    annotationScale,
-    scaleTextTogether,
-    scaleTextTogetherTouched,
-    ignoredNodes: ignoredNodes || []
+    toneType: stored[StorageKey.toneType] as ToneType | undefined,
+    pronunciationSystem: stored[StorageKey.pronunciationSystem] as
+      PronunciationSystem | undefined,
+    observerEnabled: stored[StorageKey.observerEnabled] as boolean | undefined,
+    rubyPosition: stored[StorageKey.rubyPosition] as RubyPosition | undefined,
+    autoAnnotate: stored[StorageKey.autoAnnotate] as boolean | undefined,
+    annotationScale: stored[StorageKey.annotationScale] as number | undefined,
+    scaleTextTogether: stored[StorageKey.scaleTextTogether] as
+      boolean | undefined,
+    scaleTextTogetherTouched: stored[StorageKey.scaleTextTogetherTouched] as
+      boolean | undefined,
+    ignoredNodes:
+      (stored[StorageKey.ignoredNodes] as string[] | undefined) || []
   }
 }
 

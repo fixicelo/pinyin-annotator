@@ -63,7 +63,8 @@ export class Annotator {
   private isObserverEnabled = true
   private autoAnnotate = false
   private cachedIgnoredNodes: string[] = DEFAULT_IGNORED_NODES
-  private styleTag: HTMLStyleElement
+  private styleTag: HTMLStyleElement | null = null
+  private styleCss = ""
   private annotationVersion = 0
 
   private htmlOptions: HtmlOptions = {
@@ -84,10 +85,6 @@ export class Annotator {
       this.mutationBatcher.push(mutations, this.annotationVersion)
     )
     chrome.runtime.onMessage.addListener(this.handleUserAction.bind(this))
-    this.styleTag = document.createElement("style")
-    // XML documents have no head; HTML ones always do, but the parser may not
-    // have created it yet when the content script starts.
-    ;(document.head ?? document.documentElement).appendChild(this.styleTag)
     this.init()
   }
 
@@ -339,7 +336,7 @@ export class Annotator {
       rubyPosition,
       annotationFontSize
     )
-    this.styleTag.innerHTML = `
+    this.styleCss = `
       ${TAG_NAME} {
         ruby-position: ${rubyPosition};
       }
@@ -354,6 +351,27 @@ export class Annotator {
       ${flexboxFallback}
       ${captionBackdrop}
     `
+
+    if (this.styleTag) {
+      this.styleTag.innerHTML = this.styleCss
+    }
+  }
+
+  /**
+   * Adds the stylesheet on first use. A frame that never annotates anything —
+   * an ad iframe, a page without Chinese — should not pay for a style element
+   * the page will not use.
+   */
+  private ensureStyleTag() {
+    if (this.styleTag) {
+      return
+    }
+
+    this.styleTag = document.createElement("style")
+    this.styleTag.innerHTML = this.styleCss
+    // XML documents have no head; HTML ones always do, but the parser may not
+    // have created it yet when the content script starts.
+    ;(document.head ?? document.documentElement).appendChild(this.styleTag)
   }
 
   /**
@@ -458,6 +476,7 @@ export class Annotator {
       await this.syncUserPreferences(options),
     [UserAction.Annotate]: async () => {
       await this.syncUserPreferences()
+      this.ensureStyleTag()
       this.actionHandlers[UserAction.Clear]()
 
       const target = this.getObservationTarget()

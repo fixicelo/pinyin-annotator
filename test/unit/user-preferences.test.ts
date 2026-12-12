@@ -14,6 +14,11 @@ function createMockStorage(initial: Record<string, unknown> = {}) {
   const data = new Map(Object.entries(initial))
   return {
     get: vi.fn(async (key: string) => data.get(key)),
+    getMany: vi.fn(async (keys: string[]) =>
+      Object.fromEntries(
+        keys.filter((key) => data.has(key)).map((key) => [key, data.get(key)])
+      )
+    ),
     set: vi.fn(async (key: string, value: unknown) => {
       data.set(key, value)
     })
