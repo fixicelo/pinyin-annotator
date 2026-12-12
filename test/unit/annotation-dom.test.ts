@@ -13,6 +13,7 @@ import {
   type HtmlOptions
 } from "~constants"
 import {
+  backdropHostFor,
   buildAnnotatedFragment,
   clearAnnotation,
   createReadingContextCache,
@@ -444,6 +445,27 @@ describe("isTransparentColor", () => {
     expect(isTransparentColor("rgba(0, 0, 0, 0.5)")).toBe(false)
     expect(isTransparentColor("rgb(0 0 0 / 0.5)")).toBe(false)
     expect(isTransparentColor("rgb(255, 255, 255)")).toBe(false)
+  })
+})
+
+describe("backdropHostFor", () => {
+  it("finds an inline element that paints a backdrop without marking it", () => {
+    const cue = document.createElement("div")
+    cue.textContent = "一切都"
+    cue.style.display = "inline"
+    cue.style.backgroundColor = "rgba(0, 0, 0, 0.5)"
+    document.body.appendChild(cue)
+
+    expect(backdropHostFor(cue)).toBe(cue)
+    expect(cue.hasAttribute(BACKDROP_ATTR)).toBe(false)
+  })
+
+  it("passes over a block element", () => {
+    const block = document.createElement("div")
+    block.style.backgroundColor = "black"
+    document.body.appendChild(block)
+
+    expect(backdropHostFor(block)).toBeNull()
   })
 })
 

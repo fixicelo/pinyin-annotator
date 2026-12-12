@@ -3,6 +3,7 @@ import type { PlasmoCSConfig } from "plasmo"
 import { Storage } from "@plasmohq/storage"
 
 import {
+  BACKDROP_ATTR,
   DEFAULT_IGNORED_NODES,
   IS_ANNOTATED_ATTR,
   NON_CHINESE_CLASS,
@@ -32,13 +33,13 @@ import { reportFrameStatus } from "~lib/frame-status"
 import { createMutationBatcher } from "~lib/mutation-batcher"
 import { loadUserPreferences, saveUserPreferences } from "~lib/user-preferences"
 import {
+  backdropHostFor,
   buildAnnotatedFragment,
   clearAnnotation,
   createReadingContextCache,
   findReadingContext,
   findTextNodesWithContent,
-  isAnnotated,
-  markBackdropHost
+  isAnnotated
 } from "~util"
 
 /**
@@ -379,6 +380,13 @@ export class Annotator {
     // shared between the nodes of one sweep instead of rebuilt for each.
     const readingContexts = createReadingContextCache()
 
+    // Read the whole subtree before writing anything to it. getComputedStyle
+    // and the reading index both force the browser to resolve style, and a
+    // write between two reads makes every later node pay for a recalculation
+    // of everything the previous write invalidated.
+    const planned: Array<{ node: Node; fragment: DocumentFragment }> = []
+    const backdropHosts = new Set<Element>()
+
     for (let i = 0; i < nodes.length; i++) {
       if (i > 0 && i % 80 === 0) {
         await this.yieldToMainThread()
@@ -393,17 +401,39 @@ export class Annotator {
         continue
       }
 
-      // Done before the text node is replaced: the host is only recognisable
-      // while it still holds nothing but text.
-      markBackdropHost(node.parentElement)
+      // Resolved before the text node is replaced: the host is only
+      // recognisable while it still holds nothing but text.
+      const host = backdropHostFor(node.parentElement)
+      if (host) {
+        backdropHosts.add(host)
+      }
 
-      const frag = buildAnnotatedFragment(
-        node.textContent,
-        htmlOptions,
-        findReadingContext(node, readingContexts)
-      )
-      if (node.parentNode) {
-        node.parentNode.replaceChild(frag, node)
+      planned.push({
+        node,
+        fragment: buildAnnotatedFragment(
+          node.textContent,
+          htmlOptions,
+          findReadingContext(node, readingContexts)
+        )
+      })
+    }
+
+    for (const host of backdropHosts) {
+      host.setAttribute(BACKDROP_ATTR, "")
+    }
+
+    for (let i = 0; i < planned.length; i++) {
+      if (i > 0 && i % 80 === 0) {
+        await this.yieldToMainThread()
+      }
+
+      if (version !== this.annotationVersion) {
+        return
+      }
+
+      const { node, fragment } = planned[i]
+      if (node.isConnected && node.parentNode) {
+        node.parentNode.replaceChild(fragment, node)
       }
     }
   }

@@ -583,26 +583,41 @@ export function isTransparentColor(color: string): boolean {
 }
 
 /**
- * Marks the element that paints the backdrop around the text it holds, so the
- * stylesheet can give it room for the reading above that text.
+ * The element that paints the backdrop around the text it holds, if it needs
+ * marking so the stylesheet can give it room for the reading above that text.
  *
  * Only an inline box needs it: an inline box paints its backdrop behind the
  * glyphs, so a reading above them falls outside it, while a block box already
  * paints behind its whole line box.
  *
- * Returns whether the element was marked.
+ * Reading computed style here lets a caller resolve every host before it
+ * starts writing, instead of alternating reads and writes.
  */
-export function markBackdropHost(element: Element | null): boolean {
+export function backdropHostFor(element: Element | null): Element | null {
   if (!element || element.hasAttribute(BACKDROP_ATTR)) {
-    return false
+    return null
   }
 
   const style = getComputedStyle(element)
   if (style.display !== "inline" || isTransparentColor(style.backgroundColor)) {
+    return null
+  }
+
+  return element
+}
+
+/**
+ * Marks the element that paints the backdrop around the text it holds.
+ *
+ * Returns whether the element was marked.
+ */
+export function markBackdropHost(element: Element | null): boolean {
+  const host = backdropHostFor(element)
+  if (!host) {
     return false
   }
 
-  element.setAttribute(BACKDROP_ATTR, "")
+  host.setAttribute(BACKDROP_ATTR, "")
   return true
 }
 
