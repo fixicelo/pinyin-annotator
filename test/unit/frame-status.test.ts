@@ -62,6 +62,17 @@ describe("collectFrameStatus", () => {
     expect(fake.listenerCount()).toBe(0)
   })
 
+  it("settles a pending resolve when disposed", async () => {
+    const fake = installFakeChrome()
+    const collector = collectFrameStatus(1, 7, { timeoutMs: 1_000 })
+    const pending = collector.resolve()
+
+    collector.dispose()
+
+    await expect(pending).resolves.toBe(false)
+    expect(fake.listenerCount()).toBe(0)
+  })
+
   it("reports not annotated when no frame claims otherwise", async () => {
     const fake = installFakeChrome()
     const collector = collectFrameStatus(1, 7, { timeoutMs: 5 })

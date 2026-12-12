@@ -64,6 +64,14 @@ export function collectFrameStatus(
   const { timeoutMs = FRAME_STATUS_TIMEOUT_MS, onAnnotated } = options
   let annotated = false
   let closed = false
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let settle: ((value: boolean) => void) | undefined
+
+  const finish = () => {
+    timer = undefined
+    settle?.(annotated)
+    settle = undefined
+  }
 
   const markAnnotated = () => {
     if (annotated) return
@@ -97,12 +105,22 @@ export function collectFrameStatus(
     isAnnotated: () => annotated,
     resolve: () =>
       new Promise<boolean>((resolve) => {
-        setTimeout(() => resolve(annotated), timeoutMs)
+        if (closed) {
+          resolve(annotated)
+          return
+        }
+        settle = resolve
+        timer = setTimeout(finish, timeoutMs)
       }),
     dispose() {
       if (closed) return
       closed = true
       chrome.runtime.onMessage.removeListener(listener)
+      if (timer !== undefined) {
+        // Do not leave a caller waiting on a window that can no longer close.
+        clearTimeout(timer)
+        finish()
+      }
     }
   }
 }
