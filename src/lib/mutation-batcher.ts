@@ -22,10 +22,15 @@ export function createMutationBatcher(
   let pending: MutationRecord[] = []
   let isScheduled = false
   let scheduledVersion = 0
+  let generation = 0
 
   return {
     push(mutations, version) {
-      pending.push(...mutations)
+      // Spreading hits the argument limit once a batch grows into the tens of
+      // thousands of records, and the throw would discard the whole flush.
+      for (const mutation of mutations) {
+        pending.push(mutation)
+      }
       if (isScheduled) {
         return
       }
@@ -34,7 +39,13 @@ export function createMutationBatcher(
       // Captured now so a flush that lands after a clear is discarded instead
       // of re-annotating what was just removed.
       scheduledVersion = version
+      const scheduledFor = ++generation
       schedule(() => {
+        // A cancel between scheduling and running invalidates this task;
+        // otherwise it would consume the batch queued after the cancel.
+        if (scheduledFor !== generation) {
+          return
+        }
         isScheduled = false
         const batch = pending
         pending = []
@@ -43,6 +54,8 @@ export function createMutationBatcher(
     },
     cancel() {
       pending = []
+      generation++
+      isScheduled = false
     }
   }
 }

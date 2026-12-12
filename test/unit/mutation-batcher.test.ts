@@ -85,6 +85,34 @@ describe("createMutationBatcher", () => {
     batcher.cancel()
     scheduler.run()
 
-    expect(flush).toHaveBeenCalledWith([], 1)
+    expect(flush).not.toHaveBeenCalled()
+  })
+
+  it("does not let a cancelled task flush the batch queued after it", () => {
+    const scheduler = createScheduler()
+    const flush = vi.fn()
+    const batcher = createMutationBatcher(flush, scheduler.schedule)
+
+    batcher.push([mutation("childList")], 1)
+    batcher.cancel()
+    const afterCancel = mutation("characterData")
+    batcher.push([afterCancel], 2)
+    scheduler.run()
+
+    expect(flush).toHaveBeenCalledTimes(1)
+    expect(flush).toHaveBeenCalledWith([afterCancel], 2)
+  })
+
+  it("accepts a batch larger than the argument limit", () => {
+    const scheduler = createScheduler()
+    const flush = vi.fn()
+    const batcher = createMutationBatcher(flush, scheduler.schedule)
+
+    const many = Array.from({ length: 70_000 }, () => mutation("childList"))
+    expect(() => batcher.push(many, 1)).not.toThrow()
+    scheduler.run()
+
+    expect(flush).toHaveBeenCalledTimes(1)
+    expect(flush.mock.calls[0][0]).toHaveLength(many.length)
   })
 })
