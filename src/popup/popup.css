@@ -57,8 +57,12 @@
 }
 
 .refresh-link {
-  cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
   font-weight: 500;
+  cursor: pointer;
 }
 
 /* The primary action spans the row while Clear stays a quiet outlined button. */

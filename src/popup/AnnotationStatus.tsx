@@ -31,9 +31,12 @@ const AnnotationStatus = memo(
             <div className="alert-desc">
               {t("statusRefreshDesc")}
               <div style={{ marginTop: "8px" }}>
-                <a onClick={onRefresh} className="refresh-link btn-text">
+                <button
+                  type="button"
+                  onClick={onRefresh}
+                  className="refresh-link btn-text">
                   {t("statusRefreshAction")}
-                </a>
+                </button>
               </div>
             </div>
           </div>
