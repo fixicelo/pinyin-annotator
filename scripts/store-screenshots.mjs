@@ -76,16 +76,97 @@ const DEMO = `<!doctype html>
 </body>
 </html>`
 
-const server = createServer((request, response) => {
-  if (request.url?.startsWith("/demo")) {
-    response.writeHead(200, { "content-type": "text/html; charset=utf-8" })
-    return response.end(DEMO)
+/** A player drawn in CSS: no film, no channel logo, nothing borrowed. */
+const PLAYER = `<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<title>Pinyin Annotator · captions</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05070a; overflow: hidden }
+  .scene {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(680px 420px at 68% 46%, rgba(255, 186, 92, 0.32), transparent 70%),
+      radial-gradient(520px 380px at 24% 58%, rgba(74, 148, 168, 0.26), transparent 72%),
+      linear-gradient(160deg, #0a1016 0%, #0c1319 45%, #060a0e 100%);
   }
-  response.writeHead(404)
-  response.end()
+  .scene::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(120% 90% at 50% 50%, transparent 45%, rgba(0,0,0,0.72) 100%);
+  }
+  .badge {
+    position: absolute; top: 34px; left: 38px;
+    color: rgba(255,255,255,0.5);
+    font: 600 13px/1 ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.18em;
+  }
+  .cue-wrap { position: absolute; left: 0; right: 0; bottom: 108px; text-align: center }
+  .cue {
+    display: inline-block;
+    padding: 10px 18px 12px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.42);
+    color: #fff;
+    font: 34px/1.65 "Songti TC", "Noto Serif CJK TC", "PingFang TC", serif;
+    letter-spacing: 0.04em;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  }
+  .cue rt { color: #ffd9a3; letter-spacing: 0 }
+  .bar {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+  }
+  .track {
+    position: absolute; left: 42px; right: 42px; bottom: 30px; height: 4px;
+    border-radius: 999px; background: rgba(255,255,255,0.22);
+  }
+  .meta {
+    position: absolute; left: 42px; bottom: 48px;
+    color: rgba(255,255,255,0.66);
+    font: 500 12px/1 ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.12em;
+  }
+  .controls {
+    position: absolute; right: 42px; bottom: 46px;
+    display: flex; gap: 16px; align-items: center;
+    color: rgba(255,255,255,0.66);
+  }
+  .controls svg { width: 17px; height: 17px; fill: currentColor }
+  .track span {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 38%;
+    border-radius: 999px; background: #fff;
+  }
+  .track b {
+    position: absolute; left: 38%; top: 50%; width: 12px; height: 12px;
+    border-radius: 50%; background: #fff; transform: translate(-50%, -50%);
+  }
+</style>
+</head>
+<body>
+  <div class="scene"></div>
+  <div class="badge">DEMO</div>
+  <div class="cue-wrap"><span class="cue">各組長到會議室參加例會。</span></div>
+  <div class="bar">
+    <div class="meta">EPISODE 2 · 12:04 / 46:20</div>
+    <div class="controls">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 9.5v5l4.5-2.5z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </div>
+    <div class="track"><span></span><b></b></div>
+  </div>
+</body>
+</html>`
+
+const server = createServer((request, response) => {
+  const body = request.url?.startsWith("/player") ? PLAYER : DEMO
+  response.writeHead(200, { "content-type": "text/html; charset=utf-8" })
+  response.end(body)
 })
 await new Promise((done) => server.listen(0, "127.0.0.1", done))
 const DEMO_URL = `http://127.0.0.1:${server.address().port}/demo`
+const PLAYER_URL = `http://127.0.0.1:${server.address().port}/player`
 
 const port = 9400 + Math.floor(Math.random() * 200)
 const profile = mkdtempSync(join(tmpdir(), "pya-shots-"))
@@ -192,6 +273,11 @@ async function open(url) {
   await session.send("Page.enable")
   await session.send("Runtime.enable")
   return { session, targetId: target.id }
+}
+
+/** Closes the tab; the socket is closed separately. */
+const closeTarget = async (targetId) => {
+  await fetch(`http://127.0.0.1:${port}/json/close/${targetId}`).catch(() => {})
 }
 
 const attach = async (target) => {
@@ -503,6 +589,92 @@ if (!only || only === "popup") {
 }
 
 rmSync(rawPage, { force: true })
+
+/* --------------------------------------------------------------- captions -- */
+
+// The article's tab goes first, so the only page answering the ping below is the
+// player — the extension has no "tabs" permission and cannot read URLs itself.
+page.session.close()
+await closeTarget(page.targetId)
+await sleep(600)
+
+const player = await open(PLAYER_URL)
+await player.session.send("Emulation.setDeviceMetricsOverride", {
+  width: WIDTH,
+  height: HEIGHT,
+  deviceScaleFactor: SCALE,
+  mobile: false
+})
+await focus(player.session)
+await sleep(900)
+
+const playerTabId = await evaluate(
+  guide.session,
+  `(async () => {
+     for (const tab of await chrome.tabs.query({})) {
+       try {
+         const reply = await chrome.tabs.sendMessage(tab.id, { action: "check" })
+         if (reply) return tab.id
+       } catch {}
+     }
+     return null
+   })()`
+)
+if (!playerTabId) {
+  cleanup()
+  throw new Error("The player's content script never answered")
+}
+
+const captionPopup = await open("about:blank")
+await captionPopup.session.send("Page.addScriptToEvaluateOnNewDocument", {
+  source: `
+    const realQuery = chrome.tabs.query.bind(chrome.tabs)
+    chrome.tabs.query = async (info, callback) => {
+      if (info && info.active && info.currentWindow) {
+        const all = await realQuery({})
+        const hit = all.find((tab) => tab.id === ${playerTabId})
+        const tabs = hit ? [{ ...hit, url: ${JSON.stringify(PLAYER_URL)} }] : []
+        if (typeof callback === "function") { callback(tabs); return }
+        return tabs
+      }
+      return realQuery(info, callback)
+    }
+  `
+})
+await captionPopup.session.send("Page.navigate", {
+  url: `chrome-extension://${extensionId}/popup.html`
+})
+await sleep(1800)
+await evaluate(
+  captionPopup.session,
+  `(() => {
+     const button = [...document.querySelectorAll("button")].find((candidate) =>
+       candidate.className.includes("btn-primary")
+     )
+     button?.click()
+     return Boolean(button)
+   })()`
+)
+await sleep(2000)
+
+const captionReadings = await evaluate(
+  player.session,
+  "document.querySelectorAll('pya rt').length"
+)
+if (!captionReadings) {
+  cleanup()
+  throw new Error("The caption did not take its readings")
+}
+
+await captionPopup.session.close()
+await closeTarget(captionPopup.targetId)
+await focus(player.session)
+await sleep(600)
+if (!only || only === "captions") {
+  console.log("wrote", finish(await shoot(player.session, "store-5-captions")))
+}
+player.session.close()
+await closeTarget(player.targetId)
 
 // The options page: the appearance preview is the part that moved.
 const options = await open(`chrome-extension://${extensionId}/options.html`)
