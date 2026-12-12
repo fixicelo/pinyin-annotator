@@ -28,6 +28,7 @@ import {
   t,
   useI18n
 } from "~lib/i18n"
+import { isFirefoxAndroid } from "~lib/platform"
 
 import AnnotationScaleControl from "./popup/AnnotationScaleControl"
 import { useTheme } from "./popup/useTheme"
@@ -40,6 +41,12 @@ const SAMPLE_TEXT = "你好！"
 function Options() {
   useTheme()
   const i18nVersion = useI18n()
+  // Firefox for Android has no keyboard shortcut to change; the card would
+  // offer a setting that cannot exist on a phone.
+  const onFirefoxAndroid = useMemo(
+    () => isFirefoxAndroid(navigator.userAgent),
+    []
+  )
 
   const [uiLanguage, setUILanguage] = useStorage<string>(
     StorageKey.uiLanguage,
@@ -618,57 +625,62 @@ function Options() {
               </div>
             </div>
 
-            <div
-              style={{
-                background: "var(--bg-card)",
-                borderRadius: "var(--border-radius-lg)",
-                border: "1px solid var(--border-color)",
-                padding: "16px 20px"
-              }}>
-              <span
-                className="settings-row-title"
-                style={{ marginBottom: "6px" }}>
-                {t("optionsShortcutTitle")}
-              </span>
+            {!onFirefoxAndroid && (
               <div
                 style={{
-                  display: "flex",
-                  gap: "8px",
-                  alignItems: "center",
-                  justifyContent: "space-between"
+                  background: "var(--bg-card)",
+                  borderRadius: "var(--border-radius-lg)",
+                  border: "1px solid var(--border-color)",
+                  padding: "16px 20px"
                 }}>
-                <span className="text-secondary" style={{ fontSize: "13px" }}>
-                  <span className="keyboard">{shortcut || "Alt+Shift+P"}</span>{" "}
-                  {t("optionsShortcutDesc")}
+                <span
+                  className="settings-row-title"
+                  style={{ marginBottom: "6px" }}>
+                  {t("optionsShortcutTitle")}
                 </span>
-                <button
-                  className="btn btn-text"
-                  onClick={async () => {
-                    try {
-                      await chrome.tabs.create({
-                        url: "chrome://extensions/shortcuts",
-                        active: true
-                      })
-                    } catch {
-                      const cmd = chrome.commands as typeof chrome.commands & {
-                        openShortcutSettings?: () => Promise<void>
-                      }
-                      if (typeof cmd.openShortcutSettings === "function") {
-                        await cmd.openShortcutSettings()
-                      } else {
-                        alert(t("shortcutChangeInstructions"))
-                      }
-                    }
-                  }}
+                <div
                   style={{
-                    fontSize: "12px",
-                    height: "auto",
-                    padding: "2px 8px"
+                    display: "flex",
+                    gap: "8px",
+                    alignItems: "center",
+                    justifyContent: "space-between"
                   }}>
-                  {t("buttonChange")}
-                </button>
+                  <span className="text-secondary" style={{ fontSize: "13px" }}>
+                    <span className="keyboard">
+                      {shortcut || "Alt+Shift+P"}
+                    </span>{" "}
+                    {t("optionsShortcutDesc")}
+                  </span>
+                  <button
+                    className="btn btn-text"
+                    onClick={async () => {
+                      try {
+                        await chrome.tabs.create({
+                          url: "chrome://extensions/shortcuts",
+                          active: true
+                        })
+                      } catch {
+                        const cmd =
+                          chrome.commands as typeof chrome.commands & {
+                            openShortcutSettings?: () => Promise<void>
+                          }
+                        if (typeof cmd.openShortcutSettings === "function") {
+                          await cmd.openShortcutSettings()
+                        } else {
+                          alert(t("shortcutChangeInstructions"))
+                        }
+                      }
+                    }}
+                    style={{
+                      fontSize: "12px",
+                      height: "auto",
+                      padding: "2px 8px"
+                    }}>
+                    {t("buttonChange")}
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
 
             <div className="card">
               <div className="card-header">
