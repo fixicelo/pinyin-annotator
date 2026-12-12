@@ -85,7 +85,9 @@ export class Annotator {
     )
     chrome.runtime.onMessage.addListener(this.handleUserAction.bind(this))
     this.styleTag = document.createElement("style")
-    document.head.appendChild(this.styleTag)
+    // XML documents have no head; HTML ones always do, but the parser may not
+    // have created it yet when the content script starts.
+    ;(document.head ?? document.documentElement).appendChild(this.styleTag)
     this.init()
   }
 
@@ -523,8 +525,9 @@ export class Annotator {
 
 function canAnnotateDocument(): boolean {
   try {
-    const contentType = document.contentType
-    if (contentType && !/html|xml/i.test(contentType)) {
+    // An XML or SVG document has no body to observe and no head the
+    // stylesheet could attach to, so annotating one only throws.
+    if (document.contentType && !/x?html/i.test(document.contentType)) {
       return false
     }
     return !!document.documentElement
