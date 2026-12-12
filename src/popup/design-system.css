@@ -690,3 +690,19 @@ code,
   --info-text: #93c5fd;
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
 }
+
+/* A link that performs an action rather than going somewhere, drawn like the
+   links beside it. */
+.footer-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.footer-link:hover {
+  color: var(--text-primary);
+}

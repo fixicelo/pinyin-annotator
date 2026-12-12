@@ -1,11 +1,11 @@
 import {
-  ResponseStatus,
   RESTRICTED_URL_PATTERNS,
   StorageKey,
+  UNINSTALL_SURVEY_URL,
   UserAction,
   type AnnotatorActionMessage
 } from "~constants"
-import { collectFrameStatus, isFrameStatusReport } from "~lib/frame-status"
+import { collectFrameStatus } from "~lib/frame-status"
 import { applyLanguage, t } from "~lib/i18n"
 import {
   isTabAnnotationMessage,
@@ -13,6 +13,12 @@ import {
 } from "~lib/tab-annotation"
 
 const CONTEXT_MENU_ID = "toggle-annotation-context-menu"
+
+// The browser keeps this until it is changed, and asks for nothing when it is
+// not set at all.
+if (UNINSTALL_SURVEY_URL) {
+  void chrome.runtime.setUninstallURL?.(UNINSTALL_SURVEY_URL)
+}
 
 /** Request ids only need to be unique among the actions this context starts. */
 let nextRequestId = Math.floor(Math.random() * Number.MAX_SAFE_INTEGER)
@@ -26,18 +32,6 @@ const tabAnnotations = new TabAnnotationRegistry(chrome.storage?.session)
 function isRestrictedUrl(url: string): boolean {
   if (!url) return true
   return RESTRICTED_URL_PATTERNS.some((pattern) => pattern.test(url))
-}
-
-/**
- * Puts the state of the tab on the toolbar icon. Without it the only way to
- * tell whether a page is annotated is to open the popup, which leaves a user
- * who just switched tabs guessing.
- */
-function updateBadge(tabId: number, annotating: boolean) {
-  void chrome.action?.setBadgeText({ tabId, text: annotating ? "拼" : "" })
-  if (annotating) {
-    void chrome.action?.setBadgeBackgroundColor({ tabId, color: "#2563eb" })
-  }
 }
 
 /**
@@ -87,7 +81,6 @@ async function sendToggleToTab(tabId: number, tabUrl?: string) {
     const isAnnotated = await frameStatus.resolve()
     frameStatus.dispose()
     await tabAnnotations.set(tabId, !isAnnotated)
-    updateBadge(tabId, !isAnnotated)
     const action: AnnotatorActionMessage = {
       action: isAnnotated ? UserAction.Clear : UserAction.Annotate
     }
@@ -98,17 +91,6 @@ async function sendToggleToTab(tabId: number, tabUrl?: string) {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  // A frame that ended up annotated says so on its own, whatever asked for it —
-  // an action, Follow page changes, or annotate on page load. Only the
-  // positive report moves the badge: a frame with no Chinese in it reports the
-  // opposite and would otherwise fight the frame that has the captions.
-  if (isFrameStatusReport(message) && sender.tab?.id !== undefined) {
-    if (message.status === ResponseStatus.Annotated) {
-      updateBadge(sender.tab.id, true)
-    }
-    return false
-  }
-
   if (!isTabAnnotationMessage(message)) {
     return false
   }
@@ -131,14 +113,7 @@ chrome.tabs.onUpdated?.addListener((tabId, changeInfo) => {
   // other first visit. Frames created inside it keep answering to this tab.
   if (changeInfo.status === "loading") {
     void tabAnnotations.forget(tabId)
-    updateBadge(tabId, false)
   }
-})
-
-chrome.tabs.onActivated?.addListener(({ tabId }) => {
-  void tabAnnotations.isAnnotating(tabId).then((annotating) => {
-    updateBadge(tabId, annotating)
-  })
 })
 
 function deserializeLanguage(raw: unknown): string {

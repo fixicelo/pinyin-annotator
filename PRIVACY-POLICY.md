@@ -6,6 +6,10 @@ We neither gather nor retain any form of personal data.
 
 Your chosen settings, such as the option to display tone marks, are stored either locally or with the corporation linked to the account you are logged into. For more information, please see the following section.
 
+## Uninstall Survey
+
+When you remove the extension, the browser may open a short survey in a new tab asking why you removed it. Filling it in is optional, and the extension itself sends nothing: the browser opens the page, and the page asks for no name or email address. The answers are read only in aggregate, to decide what to fix.
+
 ## Data Storage
 
 This extension utilises the `storage.sync` method to maintain the user's chosen settings, such as the option to display tone marks, thereby facilitating the browser to synchronise these settings. As a result, these settings become available on all instances of the browser the user is logged into (for example, when using a Mozilla account on desktop versions of Firefox or a Google account on Chrome) across different devices.

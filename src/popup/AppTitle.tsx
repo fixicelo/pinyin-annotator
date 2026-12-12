@@ -2,14 +2,10 @@ import { useStorage } from "@plasmohq/storage/hook"
 
 import { PronunciationSystem, StorageKey, ToneType } from "~constants"
 
-const titleChars = [
-  { char: "拼", pinyin: "pīn", zhuyin: "ㄆㄧㄣˇ" },
-  { char: "音", pinyin: "yīn", zhuyin: "ㄧㄣˇ" },
-  { char: "標", pinyin: "biāo", zhuyin: "ㄅㄧㄠˇ" },
-  { char: "註", pinyin: "zhù", zhuyin: "ㄓㄨˋ" },
-  { char: "工", pinyin: "gōng", zhuyin: "ㄍㄨㄥˇ" },
-  { char: "具", pinyin: "jù", zhuyin: "ㄐㄩˋ" }
-]
+import { titleChars } from "./app-title-chars"
+
+// The wordmark's own readings: pīn yīn biāo zhù gōng jù. Zhuyin marks the tone
+// on every syllable, so a first tone carries no mark rather than a ˇ.
 
 const AppTitle = () => {
   const [toneType] = useStorage<ToneType>(StorageKey.toneType, ToneType.Symbol)

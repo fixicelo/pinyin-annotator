@@ -106,6 +106,16 @@ export interface AnnotatorActionMessage {
  */
 export const FRAME_STATUS_MESSAGE = "pya-frame-status"
 
+/**
+ * Where the browser is sent after the extension is removed, if at all. Empty
+ * means no survey: `setUninstallURL` is never called, and removing the extension
+ * does nothing but remove it. Fill in the form's URL to turn it on — the only
+ * thing the browser passes is the fact of the removal, and the form asks for no
+ * name or address.
+ */
+export const UNINSTALL_SURVEY_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSc4iltVIpjwe2PTrgfZRzrtwuL7Ia6o0npctxczksVUI33i4A/viewform"
+
 export interface FrameStatusReport {
   type: typeof FRAME_STATUS_MESSAGE
   /** The action being answered, or absent for a frame that reported itself. */

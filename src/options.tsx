@@ -75,6 +75,13 @@ function Options() {
     setIgnoredNodesInput(ignoredNodes.join(","))
   }
   const [notification, setNotification] = useState<string | null>(null)
+
+  /** The guide a fresh install opens, for anyone who closed it too quickly. */
+  const openGuide = () => {
+    void chrome.tabs.create({
+      url: chrome.runtime.getURL("tabs/welcome.html")
+    })
+  }
   const [dictLinkEnabled, setDictLinkEnabled] = useStorage<boolean>(
     StorageKey.dictLinkEnabled,
     true
@@ -691,6 +698,13 @@ function Options() {
                 paddingBottom: "20px"
               }}>
               <span className="text-secondary text-small">
+                <button
+                  type="button"
+                  className="footer-link"
+                  onClick={openGuide}>
+                  {t("optionsReplayGuide")}
+                </button>
+                {" · "}
                 <a
                   href="https://github.com/fixicelo/pinyin-annotator/issues"
                   target="_blank"
