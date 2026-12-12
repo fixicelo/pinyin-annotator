@@ -508,14 +508,36 @@ function resolveReadingIndex(
   }
 
   const offsets = new Map<Node, number>()
-  const walker = document.createTreeWalker(owner, NodeFilter.SHOW_TEXT)
-  let offset = 0
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    offsets.set(node, offset)
-    offset += [...(node.textContent ?? "")].length
-  }
+  let text = ""
+  let length = 0
 
-  const index = { text: owner.textContent ?? "", offsets }
+  // An annotation is one character of the page's text, not the character plus
+  // its reading: counting the rt text turns 银 + 行 into "银yín行", which
+  // breaks the phrase and reads 行 as xíng. Only the base character counts.
+  const visit = (node: Node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      offsets.set(node, length)
+      const value = node.textContent ?? ""
+      text += value
+      length += [...value].length
+      return
+    }
+    if (node.nodeType === Node.ELEMENT_NODE) {
+      const element = node as Element
+      if (element.hasAttribute(IS_ANNOTATED_ATTR)) {
+        const value = annotationText(element)
+        text += value
+        length += [...value].length
+        return
+      }
+    }
+    for (const child of node.childNodes) {
+      visit(child)
+    }
+  }
+  visit(owner)
+
+  const index = { text, offsets }
   cache.indexes.set(owner, index)
   return index
 }

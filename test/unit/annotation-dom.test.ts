@@ -361,6 +361,25 @@ describe("reading context", () => {
     expect(annotateInPlace(container)).toEqual(["wǒ", "yín", "háng", "kǎ"])
   })
 
+  it("does not read its own ruby text as context", () => {
+    // 银 is annotated first; the ruby it gains must not become part of the
+    // text 行 is read in, or 银行卡 turns back into yín xíng kǎ.
+    const container = document.createElement("div")
+    container.innerHTML = '我<b style="display: inline">银</b>行卡'
+    document.body.appendChild(container)
+
+    const bold = container.querySelector("b")?.firstChild ?? null
+    const contexts = createReadingContextCache()
+    const fragment = buildAnnotatedFragment(
+      "银",
+      SYMBOL,
+      findReadingContext(bold as Node, contexts)
+    )
+    bold?.parentNode?.replaceChild(fragment, bold as Node)
+
+    expect(annotateInPlace(container)).toEqual(["wǒ", "yín", "háng", "kǎ"])
+  })
+
   it("keeps readings on their own when a node stands alone", () => {
     const container = document.createElement("div")
     container.textContent = "音乐"
