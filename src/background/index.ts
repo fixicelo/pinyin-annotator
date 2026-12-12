@@ -169,10 +169,15 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   if (reason === "install") {
     await openWelcomePage()
   }
-  chrome.contextMenus?.create({
-    id: CONTEXT_MENU_ID,
-    title: t("contextMenuToggle"),
-    contexts: ["all"]
+  // The menu survives an extension update, and creating the same id twice
+  // throws. Replacing it also keeps the localized title current when the
+  // interface language changed.
+  chrome.contextMenus?.removeAll(() => {
+    chrome.contextMenus?.create({
+      id: CONTEXT_MENU_ID,
+      title: t("contextMenuToggle"),
+      contexts: ["all"]
+    })
   })
 })
 
