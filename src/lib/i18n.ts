@@ -112,10 +112,12 @@ async function refresh(): Promise<void> {
     if (!candidates.includes(lang)) candidates.push(lang)
   }
 
+  // Each candidate is an independent static file, so fetch them together and
+  // merge in order; later candidates still win.
+  const loaded = await Promise.all(candidates.map((lang) => loadMessages(lang)))
   let merged: Record<string, string> = {}
-  for (const lang of candidates) {
-    const loaded = await loadMessages(lang)
-    merged = { ...merged, ...loaded }
+  for (const layer of loaded) {
+    merged = { ...merged, ...layer }
   }
   messages = merged
 }
