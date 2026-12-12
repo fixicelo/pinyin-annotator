@@ -323,7 +323,7 @@ describe("reading context", () => {
       const fragment = buildAnnotatedFragment(
         node.textContent ?? "",
         SYMBOL,
-        findReadingContext(node, contexts)
+        findReadingContext(node, contexts, SYMBOL)
       )
       node.parentNode?.replaceChild(fragment, node)
     }
@@ -362,6 +362,20 @@ describe("reading context", () => {
     expect(annotateInPlace(container)).toEqual(["wǒ", "yín", "háng", "kǎ"])
   })
 
+  it("converts one block's readings once per sweep", () => {
+    const container = document.createElement("div")
+    container.innerHTML = '我<b style="display: inline">银</b>行卡'
+    document.body.appendChild(container)
+
+    const contexts = createReadingContextCache()
+    const nodes = findTextNodesWithContent(container, DEFAULT_IGNORED_NODES)
+    const first = findReadingContext(nodes[0], contexts, SYMBOL)
+    const second = findReadingContext(nodes[1], contexts, SYMBOL)
+
+    expect(first?.readings).toBeDefined()
+    expect(second?.readings).toBe(first?.readings)
+  })
+
   it("does not read its own ruby text as context", () => {
     // 银 is annotated first; the ruby it gains must not become part of the
     // text 行 is read in, or 银行卡 turns back into yín xíng kǎ.
@@ -398,7 +412,7 @@ describe("caption rewrites", () => {
       const fragment = buildAnnotatedFragment(
         node.textContent ?? "",
         SYMBOL,
-        findReadingContext(node, contexts)
+        findReadingContext(node, contexts, SYMBOL)
       )
       node.parentNode?.replaceChild(fragment, node)
     }

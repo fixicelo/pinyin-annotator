@@ -120,6 +120,19 @@ export type AnnotationSegment =
   | { type: "annotated"; char: string; pinyin: string }
   | { type: "plain"; text: string }
 
+/**
+ * Converts a whole block's text to readings. Zhuyin needs tone numbers because
+ * `pinyinToZhuyin` reads the tone digit; pinyin keeps the user's tone style.
+ */
+function convertReadings(text: string, htmlOptions: HtmlOptions): string[] {
+  const isZhuyin =
+    htmlOptions.pronunciationSystem === PronunciationSystem.Zhuyin
+  return pinyinConverter(tradToSimplified(text), {
+    type: "array",
+    toneType: isZhuyin ? "num" : htmlOptions.toneType
+  })
+}
+
 export function segmentText(
   text: string,
   htmlOptions: HtmlOptions,
@@ -131,13 +144,9 @@ export function segmentText(
 
   const isZhuyin =
     htmlOptions.pronunciationSystem === PronunciationSystem.Zhuyin
-  const rawPinyin = pinyinConverter(
-    tradToSimplified(readingContext?.text ?? text),
-    {
-      type: "array",
-      toneType: isZhuyin ? "num" : htmlOptions.toneType
-    }
-  )
+  const rawPinyin =
+    readingContext?.readings ??
+    convertReadings(readingContext?.text ?? text, htmlOptions)
   const readingOffset = readingContext?.offset ?? 0
 
   const segments: AnnotationSegment[] = []
@@ -463,6 +472,12 @@ export interface ReadingContext {
   text: string
   /** Offset of the annotated text in `text`, counted in code points. */
   offset: number
+  /**
+   * Readings for the whole of `text`, shared by every node of one block in a
+   * sweep. Converting the block once instead of once per node keeps a block
+   * split by inline markup linear instead of quadratic.
+   */
+  readings?: string[]
 }
 
 export interface ReadingContextCache {
@@ -470,10 +485,12 @@ export interface ReadingContextCache {
   indexes: Map<Element, { text: string; offsets: Map<Node, number> }>
   /** The element a reading is chosen from, resolved once per parent. */
   owners: Map<Element, Element>
+  /** Readings of a context element, keyed by the tone style they were made for. */
+  readings: Map<Element, { key: string; raw: string[] }>
 }
 
 export function createReadingContextCache(): ReadingContextCache {
-  return { indexes: new Map(), owners: new Map() }
+  return { indexes: new Map(), owners: new Map(), readings: new Map() }
 }
 
 function isInlineLevel(element: Element): boolean {
@@ -549,7 +566,8 @@ function resolveReadingIndex(
  */
 export function findReadingContext(
   node: Node,
-  cache: ReadingContextCache = createReadingContextCache()
+  cache: ReadingContextCache = createReadingContextCache(),
+  htmlOptions?: HtmlOptions
 ): ReadingContext | undefined {
   const parent = node.parentElement
   if (!parent) {
@@ -563,7 +581,28 @@ export function findReadingContext(
     return undefined
   }
 
-  return { text: index.text, offset }
+  const context: ReadingContext = { text: index.text, offset }
+  if (htmlOptions) {
+    context.readings = readingsFor(owner, index.text, cache, htmlOptions)
+  }
+  return context
+}
+
+function readingsFor(
+  owner: Element,
+  text: string,
+  cache: ReadingContextCache,
+  htmlOptions: HtmlOptions
+): string[] {
+  const key = `${htmlOptions.pronunciationSystem ?? ""}:${htmlOptions.toneType ?? ""}`
+  const cached = cache.readings.get(owner)
+  if (cached?.key === key) {
+    return cached.raw
+  }
+
+  const raw = convertReadings(text, htmlOptions)
+  cache.readings.set(owner, { key, raw })
+  return raw
 }
 
 /** True for a computed colour that paints nothing. */

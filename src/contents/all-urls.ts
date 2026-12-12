@@ -413,7 +413,7 @@ export class Annotator {
         fragment: buildAnnotatedFragment(
           node.textContent,
           htmlOptions,
-          findReadingContext(node, readingContexts)
+          findReadingContext(node, readingContexts, htmlOptions)
         )
       })
     }
