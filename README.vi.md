@@ -32,8 +32,7 @@ Chú thích Pinyin là tiện ích mở rộng trình duyệt giúp thêm chú t
 
 ## 🚩 Sự cố đã biết
 
-- **YouTube**: Tựa đề video sai khi chuyển giữa các trang trên YouTube.
-- **Google AI mode**: Câu bị cắt trong Google AI mode khi bật “Chú thích khi tải trang”.
+- **YouTube**: Tiêu đề video không được chú thích khi chuyển giữa các trang trên YouTube.
 - **Bilibili**: Thanh điều hướng có thể biến mất khi bật “Chú thích khi tải trang”.
 
 ## 🔨 Tạo bản build production

@@ -32,8 +32,7 @@ Pinyin Annotator is a browser extension that overlays **Hanyu Pinyin** or **Zhuy
 
 ## 🚩 Known Issues
 
-- **YouTube**: Incorrect video titles when transitioning between pages on YouTube.
-- **Google AI mode**: Sentences truncated in Google AI mode when Annotate on page load is enabled.
+- **YouTube**: Video titles are not annotated when transitioning between pages on YouTube.
 - **Bilibili**: Navigation header may disappear when Annotate on page load is enabled.
 
 ## 🔨 Making a Production Build

@@ -32,8 +32,7 @@ L'Annotatore Pinyin è un'estensione del browser che sovrappone annotazioni di *
 
 ## 🚩 Problemi noti
 
-- **YouTube**: Titoli video errati quando si passa da una pagina all'altra su YouTube.
-- **Modalità IA di Google**: Frasi troncate nella modalità IA di Google quando l'opzione «Annota al caricamento della pagina» è attiva.
+- **YouTube**: I titoli dei video non vengono annotati quando si passa da una pagina all'altra su YouTube.
 - **Bilibili**: L'intestazione di navigazione può sparire quando l'opzione «Annota al caricamento della pagina» è attiva.
 
 ## 🔨 Creare una build di produzione

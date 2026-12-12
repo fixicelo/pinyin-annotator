@@ -32,8 +32,7 @@ Der Pinyin-Annotator ist eine Browser-Erweiterung, die **Hanyu-Pinyin-** oder **
 
 ## 🚩 Bekannte Probleme
 
-- **YouTube**: Falsche Videotitel beim Wechsel zwischen Seiten auf YouTube.
-- **Google-KI-Modus**: Abgeschnittene Sätze im Google-KI-Modus, wenn „Beim Seitenaufruf annotieren“ aktiviert ist.
+- **YouTube**: Videotitel werden beim Wechsel zwischen Seiten auf YouTube nicht annotiert.
 - **Bilibili**: Die Navigationsleiste kann verschwinden, wenn „Beim Seitenaufruf annotieren“ aktiviert ist.
 
 ## 🔨 Produktions-Build erstellen

@@ -1,0 +1,33 @@
+name: Verify
+
+# The gate the release notes lean on: the same i18n sync, unit tests and lint
+# that `prebuild` runs, then both store builds, so a broken locale or a target
+# that only fails for Firefox is caught before a tag is pushed.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # The gate and both store builds. Packaging stays local: the zip that gets
+      # uploaded is the one built on the machine that uploads it.
+      - name: Verify and build both targets
+        run: pnpm run build:all

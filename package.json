@@ -22,7 +22,8 @@
     "prebuild": "pnpm run verify",
     "prepackage": "pnpm run verify",
     "build:all": "pnpm run verify && pnpm run clean && plasmo build --target=chrome-mv3 && plasmo build --target=firefox-mv3",
-    "package:all": "pnpm run verify && pnpm run clean && plasmo build --target=chrome-mv3 && plasmo build --target=firefox-mv3 && plasmo package --target=chrome-mv3 && plasmo package --target=firefox-mv3"
+    "package:all": "pnpm run verify && pnpm run clean && plasmo build --target=chrome-mv3 && plasmo build --target=firefox-mv3 && plasmo package --target=chrome-mv3 && plasmo package --target=firefox-mv3",
+    "store:screenshots": "node scripts/store-screenshots.mjs"
   },
   "repository": {
     "type": "git",
@@ -37,23 +38,23 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
-    "@types/chrome": "^0.3.7",
+    "@types/chrome": "^0.3.10",
     "@types/filesystem": "^0.0.36",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "cnchar": "^3.2.6",
     "cnchar-trad": "^3.2.6",
-    "eslint": "^10.15.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "happy-dom": "^21.0.4",
     "plasmo": "^0.90.5",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.73.0",
-    "vitest": "^5.1.1"
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
   },
   "manifest": {
     "name": "__MSG_extensionName__",
