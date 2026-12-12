@@ -239,6 +239,9 @@
     "message": "Reportar um problema",
     "description": "Opções: link de relatório de bugs no rodapé."
   },
+  "optionsReplayGuide": {
+    "message": "Ver o guia novamente"
+  },
   "optionsFooterCopyright": {
     "message": "Anotador Pinyin © $1",
     "description": "Opções: copyright do rodapé, $1 é o ano."
@@ -306,5 +309,104 @@
   "optionsFollowSystem": {
     "message": "Usar o idioma do navegador",
     "description": "Options: optionsFollowSystem label."
+  },
+  "welcomeBrand": {
+    "message": "Anotador Pinyin"
+  },
+  "welcomeTagline": {
+    "message": "As leituras ficam acima de cada caractere chinês, nas páginas e nas legendas de vídeo."
+  },
+  "welcomeHeroTags": {
+    "message": "Páginas · Legendas · Pinyin e zhuyin · Atalho"
+  },
+  "welcomeStep1Title": {
+    "message": "Abra o menu de extensões"
+  },
+  "welcomeStep1Body": {
+    "message": "As extensões ficam atrás da peça de quebra-cabeça à direita da barra de endereços. Um clique abre a lista."
+  },
+  "welcomeMockTab": {
+    "message": "Primeiros passos"
+  },
+  "welcomeStep2Title": {
+    "message": "Fixe o “$1”"
+  },
+  "welcomeStep2Body": {
+    "message": "Encontre o $1 na lista e clique no alfinete ao lado. A partir daí ele fica na barra de ferramentas."
+  },
+  "welcomePinBadge": {
+    "message": "Fixar"
+  },
+  "welcomeManageExtensions": {
+    "message": "Gerenciar extensões"
+  },
+  "welcomePromoAria": {
+    "message": "$1 — abre na loja de extensões, em uma nova aba"
+  },
+  "welcomeStep3Title": {
+    "message": "Pressione $1 e a página ganha leituras"
+  },
+  "welcomeStep3Body": {
+    "message": "Este pop-up é o de verdade, então pode usá-lo. Pressione $1."
+  },
+  "welcomeMoreTitle": {
+    "message": "Tudo o mais que ela faz"
+  },
+  "welcomeMoreBody": {
+    "message": "Depois de instalar, tudo isto está lá."
+  },
+  "welcomeCardCaptionsTitle": {
+    "message": "Legendas de vídeo"
+  },
+  "welcomeCardCaptionsBody": {
+    "message": "Quando o player passa para a linha seguinte, as leituras vão junto — no YouTube, no Bilibili, na Netflix e em qualquer player com legendas."
+  },
+  "welcomeCardStyleTitle": {
+    "message": "Leituras e tamanho"
+  },
+  "welcomeCardStyleBody": {
+    "message": "Pinyin ou zhuyin, com ou sem marcas de tom, que tamanho e em que lugar: tudo nas configurações."
+  },
+  "welcomeChipScale": {
+    "message": "Tamanho 100%"
+  },
+  "welcomeCardShortcutTitle": {
+    "message": "Atalho e clique direito"
+  },
+  "welcomeCardShortcutBody": {
+    "message": "Uma tecla alterna a página atual, e o menu da própria página também pode alternar."
+  },
+  "welcomeCtxBack": {
+    "message": "Voltar"
+  },
+  "welcomeCtxReload": {
+    "message": "Recarregar"
+  },
+  "welcomeShortcutLabel": {
+    "message": "Atalho"
+  },
+  "welcomeShortcutUnset": {
+    "message": "Não definido"
+  },
+  "welcomeCardPolyphoneTitle": {
+    "message": "Polifônicos corretos"
+  },
+  "welcomeCardPolyphoneBody": {
+    "message": "Dentro de uma palavra, cada caractere é lido pelo contexto, e não um de cada vez."
+  },
+  "welcomeFeedbackTitle": {
+    "message": "Tem uma sugestão ou algo quebrou?"
+  },
+  "welcomeFeedbackBody": {
+    "message": "Abra uma issue no projeto do GitHub"
+  },
+  "welcomeFooterBody": {
+    "message": "O estilo das leituras, o tamanho e todo o resto podem ser mudados depois nas configurações da extensão."
+  },
+  "welcomeOpenOptions": {
+    "message": "Abrir configurações"
+  },
+  "welcomeStart": {
+    "message": "Começar a usar"
   }
 }

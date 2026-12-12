@@ -239,6 +239,9 @@
     "message": "버그 신고",
     "description": "옵션: 바닥글 버그 신고 링크."
   },
+  "optionsReplayGuide": {
+    "message": "가이드 다시 보기"
+  },
   "optionsFooterCopyright": {
     "message": "병음 주석 도구 © $1",
     "description": "옵션: 바닥글 저작권, $1은 연도."
@@ -306,5 +309,104 @@
   "optionsFollowSystem": {
     "message": "브라우저 언어 사용",
     "description": "Options: optionsFollowSystem label."
+  },
+  "welcomeBrand": {
+    "message": "병음 주석 도구"
+  },
+  "welcomeTagline": {
+    "message": "한자 위에 읽는 법이 붙어 웹 페이지와 영상 자막을 바로 읽을 수 있습니다."
+  },
+  "welcomeHeroTags": {
+    "message": "페이지 · 자막 · 병음과 주음 · 단축키"
+  },
+  "welcomeStep1Title": {
+    "message": "확장 프로그램 메뉴 열기"
+  },
+  "welcomeStep1Body": {
+    "message": "확장 프로그램은 주소창 오른쪽 퍼즐 아이콘 안에 있습니다. 퍼즐을 누르면 목록이 열립니다."
+  },
+  "welcomeMockTab": {
+    "message": "시작하기"
+  },
+  "welcomeStep2Title": {
+    "message": "\"$1\" 고정하기"
+  },
+  "welcomeStep2Body": {
+    "message": "목록에서 \"$1\"을 찾아 오른쪽 고정 아이콘을 누르면 도구 모음에 남습니다."
+  },
+  "welcomePinBadge": {
+    "message": "고정"
+  },
+  "welcomeManageExtensions": {
+    "message": "확장 프로그램 관리"
+  },
+  "welcomePromoAria": {
+    "message": "$1(확장 프로그램 스토어에서 새 탭으로 열립니다)"
+  },
+  "welcomeStep3Title": {
+    "message": "\"$1\"을 누르면 페이지에 읽는 법이 붙습니다"
+  },
+  "welcomeStep3Body": {
+    "message": "이 팝업은 진짜라서 직접 눌러 볼 수 있습니다. 먼저 \"$1\"을 눌러 보세요."
+  },
+  "welcomeMoreTitle": {
+    "message": "그 밖의 기능"
+  },
+  "welcomeMoreBody": {
+    "message": "설치하면 이것들도 함께 쓸 수 있습니다."
+  },
+  "welcomeCardCaptionsTitle": {
+    "message": "영상 자막"
+  },
+  "welcomeCardCaptionsBody": {
+    "message": "재생이 다음 줄로 넘어가면 읽는 법도 함께 바뀝니다. YouTube, Bilibili, Netflix처럼 자막이 있는 플레이어에서 모두 동작합니다."
+  },
+  "welcomeCardStyleTitle": {
+    "message": "읽는 법과 크기"
+  },
+  "welcomeCardStyleBody": {
+    "message": "병음인지 주음인지, 성조 표시 여부, 크기와 위치까지 설정에서 바꿀 수 있습니다."
+  },
+  "welcomeChipScale": {
+    "message": "주석 크기 100%"
+  },
+  "welcomeCardShortcutTitle": {
+    "message": "단축키와 오른쪽 클릭"
+  },
+  "welcomeCardShortcutBody": {
+    "message": "키 한 번으로 현재 페이지의 주석을 켜고 끌 수 있고, 페이지에서 오른쪽 클릭 메뉴로도 바꿀 수 있습니다."
+  },
+  "welcomeCtxBack": {
+    "message": "뒤로"
+  },
+  "welcomeCtxReload": {
+    "message": "새로 고침"
+  },
+  "welcomeShortcutLabel": {
+    "message": "전환 단축키"
+  },
+  "welcomeShortcutUnset": {
+    "message": "설정 안 됨"
+  },
+  "welcomeCardPolyphoneTitle": {
+    "message": "다중 발음도 정확하게"
+  },
+  "welcomeCardPolyphoneBody": {
+    "message": "낱글자가 아니라 문맥을 보고 단어 안의 글자를 읽습니다."
+  },
+  "welcomeFeedbackTitle": {
+    "message": "제안이나 문제가 있나요?"
+  },
+  "welcomeFeedbackBody": {
+    "message": "GitHub 프로젝트에 이슈를 남겨 주세요"
+  },
+  "welcomeFooterBody": {
+    "message": "읽는 법의 표시, 크기와 그 밖의 설정은 나중에 확장 프로그램 설정에서 바꿀 수 있습니다."
+  },
+  "welcomeOpenOptions": {
+    "message": "설정 열기"
+  },
+  "welcomeStart": {
+    "message": "사용 시작"
   }
 }

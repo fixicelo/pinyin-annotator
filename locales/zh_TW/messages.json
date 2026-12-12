@@ -239,6 +239,9 @@
     "message": "回報問題",
     "description": "選項：頁尾回報問題連結。"
   },
+  "optionsReplayGuide": {
+    "message": "再看一次新手導覽"
+  },
   "optionsFooterCopyright": {
     "message": "拼音標註工具 © $1",
     "description": "選項：頁尾版權，$1 為年份。"
@@ -306,5 +309,104 @@
   "optionsFollowSystem": {
     "message": "使用瀏覽器語言",
     "description": "Options: optionsFollowSystem label."
+  },
+  "welcomeBrand": {
+    "message": "拼音標註工具"
+  },
+  "welcomeTagline": {
+    "message": "漢字上方自動加上讀音，網頁與影片字幕都看得懂。"
+  },
+  "welcomeHeroTags": {
+    "message": "網頁標註 · 影片字幕 · 拼音與注音 · 快捷鍵"
+  },
+  "welcomeStep1Title": {
+    "message": "開啟擴充功能選單"
+  },
+  "welcomeStep1Body": {
+    "message": "擴充功能收在網址列右邊的拼圖選單裡，點一下拼圖就會展開。"
+  },
+  "welcomeMockTab": {
+    "message": "新手指南"
+  },
+  "welcomeStep2Title": {
+    "message": "把「$1」釘選起來"
+  },
+  "welcomeStep2Body": {
+    "message": "在清單裡找到「$1」，按下右邊的釘選圖示，它就會固定在工具列上。"
+  },
+  "welcomePinBadge": {
+    "message": "釘選"
+  },
+  "welcomeManageExtensions": {
+    "message": "管理擴充功能"
+  },
+  "welcomePromoAria": {
+    "message": "$1（在擴充功能商店開啟，另開新分頁）"
+  },
+  "welcomeStep3Title": {
+    "message": "按「$1」，頁面就有了讀音"
+  },
+  "welcomeStep3Body": {
+    "message": "這個 popup 是真的，可以直接按。按一下「$1」。"
+  },
+  "welcomeMoreTitle": {
+    "message": "更多功能"
+  },
+  "welcomeMoreBody": {
+    "message": "裝好之後，這些也都在。"
+  },
+  "welcomeCardCaptionsTitle": {
+    "message": "影片字幕"
+  },
+  "welcomeCardCaptionsBody": {
+    "message": "播放器換句時，字幕上的讀音也跟著更新。YouTube、Bilibili、Netflix 這類播放器的字幕都適用。"
+  },
+  "welcomeCardStyleTitle": {
+    "message": "讀音樣式與大小"
+  },
+  "welcomeCardStyleBody": {
+    "message": "拼音或注音、要不要標聲調、字級大小與標註位置，都能在設定裡調整。"
+  },
+  "welcomeChipScale": {
+    "message": "標註大小 100%"
+  },
+  "welcomeCardShortcutTitle": {
+    "message": "快捷鍵與右鍵選單"
+  },
+  "welcomeCardShortcutBody": {
+    "message": "一鍵切換當前頁面的標註；也可以在頁面上按右鍵，從選單切換。"
+  },
+  "welcomeCtxBack": {
+    "message": "上一頁"
+  },
+  "welcomeCtxReload": {
+    "message": "重新整理"
+  },
+  "welcomeShortcutLabel": {
+    "message": "切換快捷鍵"
+  },
+  "welcomeShortcutUnset": {
+    "message": "未設定"
+  },
+  "welcomeCardPolyphoneTitle": {
+    "message": "多音字讀得對"
+  },
+  "welcomeCardPolyphoneBody": {
+    "message": "詞語裡的破音字會依上下文讀對音，不是一個字一個字猜。"
+  },
+  "welcomeFeedbackTitle": {
+    "message": "有建議，或遇到問題？"
+  },
+  "welcomeFeedbackBody": {
+    "message": "到 GitHub 專案頁開 issue 告訴我"
+  },
+  "welcomeFooterBody": {
+    "message": "讀音樣式、大小與其他設定，之後都能在擴充功能的設定頁調整。"
+  },
+  "welcomeOpenOptions": {
+    "message": "開啟設定"
+  },
+  "welcomeStart": {
+    "message": "開始使用"
   }
 }

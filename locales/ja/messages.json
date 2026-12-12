@@ -239,6 +239,9 @@
     "message": "問題を報告",
     "description": "オプション：フッターのバグ報告リンク。"
   },
+  "optionsReplayGuide": {
+    "message": "ガイドをもう一度見る"
+  },
   "optionsFooterCopyright": {
     "message": "ピンイン注釈ツール © $1",
     "description": "オプション：フッターの著作権、$1 は年。"
@@ -306,5 +309,104 @@
   "optionsFollowSystem": {
     "message": "ブラウザの言語を使用",
     "description": "Options: optionsFollowSystem label."
+  },
+  "welcomeBrand": {
+    "message": "ピンイン注釈ツール"
+  },
+  "welcomeTagline": {
+    "message": "漢字の上に読みがつき、ウェブページも動画の字幕も読めます。"
+  },
+  "welcomeHeroTags": {
+    "message": "ページ · 字幕 · ピンインと注音 · ショートカット"
+  },
+  "welcomeStep1Title": {
+    "message": "拡張機能メニューを開く"
+  },
+  "welcomeStep1Body": {
+    "message": "拡張機能はアドレスバー右側のパズルピースの中にあります。クリックすると一覧が開きます。"
+  },
+  "welcomeMockTab": {
+    "message": "はじめに"
+  },
+  "welcomeStep2Title": {
+    "message": "「$1」をピン留めする"
+  },
+  "welcomeStep2Body": {
+    "message": "一覧で「$1」を探し、右側のピンアイコンをクリックすると、ツールバーに固定されます。"
+  },
+  "welcomePinBadge": {
+    "message": "ピン留め"
+  },
+  "welcomeManageExtensions": {
+    "message": "拡張機能を管理"
+  },
+  "welcomePromoAria": {
+    "message": "$1（拡張機能ストアで新しいタブに開きます）"
+  },
+  "welcomeStep3Title": {
+    "message": "「$1」を押すと、ページに読みがつきます"
+  },
+  "welcomeStep3Body": {
+    "message": "このポップアップは本物なので、そのまま押せます。まずは「$1」を押してみてください。"
+  },
+  "welcomeMoreTitle": {
+    "message": "ほかにもできること"
+  },
+  "welcomeMoreBody": {
+    "message": "インストールすれば、これらも使えます。"
+  },
+  "welcomeCardCaptionsTitle": {
+    "message": "動画の字幕"
+  },
+  "welcomeCardCaptionsBody": {
+    "message": "再生で次の行に移ると、読みも一緒に切り替わります。YouTube、Bilibili、Netflix など、字幕のあるプレーヤーで使えます。"
+  },
+  "welcomeCardStyleTitle": {
+    "message": "読みの表示と大きさ"
+  },
+  "welcomeCardStyleBody": {
+    "message": "ピンインか注音か、声調記号の有無、文字の大きさと表示位置まで、設定で変えられます。"
+  },
+  "welcomeChipScale": {
+    "message": "注釈サイズ 100%"
+  },
+  "welcomeCardShortcutTitle": {
+    "message": "ショートカットと右クリック"
+  },
+  "welcomeCardShortcutBody": {
+    "message": "キー一つで今のページの注釈を切り替えられます。ページの右クリックメニューからも切り替えられます。"
+  },
+  "welcomeCtxBack": {
+    "message": "戻る"
+  },
+  "welcomeCtxReload": {
+    "message": "再読み込み"
+  },
+  "welcomeShortcutLabel": {
+    "message": "切り替えキー"
+  },
+  "welcomeShortcutUnset": {
+    "message": "未設定"
+  },
+  "welcomeCardPolyphoneTitle": {
+    "message": "多音字も正しく"
+  },
+  "welcomeCardPolyphoneBody": {
+    "message": "語の中の字は、一字ずつではなく文脈に合わせて読まれます。"
+  },
+  "welcomeFeedbackTitle": {
+    "message": "提案や不具合がありますか？"
+  },
+  "welcomeFeedbackBody": {
+    "message": "GitHub のプロジェクトで issue を立ててください"
+  },
+  "welcomeFooterBody": {
+    "message": "読みの表示、大きさ、その他の設定は、あとから拡張機能の設定で変更できます。"
+  },
+  "welcomeOpenOptions": {
+    "message": "設定を開く"
+  },
+  "welcomeStart": {
+    "message": "使い始める"
   }
 }

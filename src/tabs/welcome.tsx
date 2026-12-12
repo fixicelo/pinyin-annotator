@@ -2,6 +2,7 @@ import designSystemCss from "data-text:~/popup/design-system.css"
 import popupCss from "data-text:~/popup/popup.css"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { createPortal } from "react-dom"
+import chineseFindIcon from "url:~/assets/chinese-find.png"
 import iconUrl from "url:~/assets/icon.png"
 
 import { useStorage } from "@plasmohq/storage/hook"
@@ -57,9 +58,14 @@ const CHINESE_FIND_STORES = {
   firefox: "https://addons.mozilla.org/addon/chinese-find/"
 } as const
 const CHINESE_FIND_UTM = "?utm_source=pinyin-annotator&utm_medium=onboarding"
-/** Their store icon, as the sibling guide does for this extension. */
-const CHINESE_FIND_ICON =
-  "https://addons.mozilla.org/user-media/addon_icons/2960/2960520-64.png?modified=ca10d066"
+/** Its store name, which is Chinese in every locale it is listed in. */
+const CHINESE_FIND_NAME = "繁簡易搜"
+/**
+ * Their store icon, bundled: the guide is opened on an install, before anything
+ * has been granted to reach the network, and an icon that arrives from a store
+ * is one more request this page does not need to make.
+ */
+const CHINESE_FIND_ICON = chineseFindIcon
 
 function chineseFindUrl(): string {
   const ua = navigator.userAgent
@@ -71,6 +77,7 @@ function chineseFindUrl(): string {
   return CHINESE_FIND_STORES[store] + CHINESE_FIND_UTM
 }
 
+const ARTICLE_TITLE = "字上有音"
 const PAGE_SAMPLE = "讀音落在字上，一頁書就有了聲音。"
 const PAGE_SAMPLE_SECOND_LINE = "看得懂讀音，陌生的字不再停頓。"
 /** Short enough to sit on one line of a cue, as a subtitle would. */
@@ -153,7 +160,6 @@ function Welcome() {
   const shortcut = useCommandShortcut()
   const [isAnnotated, setIsAnnotated] = useState(false)
   const [captionIndex, setCaptionIndex] = useState(0)
-  const [chineseFindIconReady, setChineseFindIconReady] = useState(false)
   const popupHostRef = useRef<HTMLDivElement>(null)
   const [popupRoot, setPopupRoot] = useState<ShadowRoot | null>(null)
 
@@ -180,7 +186,12 @@ function Welcome() {
   )
 
   useEffect(() => {
-    applyLanguage(uiLanguage)
+    void applyLanguage(uiLanguage)
+    document.documentElement.lang = (
+      uiLanguage ||
+      navigator.language ||
+      "en"
+    ).replace(/_/g, "-")
   }, [uiLanguage])
 
   useEffect(() => {
@@ -224,6 +235,11 @@ function Welcome() {
     resolvedScaleTextTogether
   )
 
+  const titleHtml = useMemo(
+    () => convertTextContentToHtml(ARTICLE_TITLE, htmlOptions),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [toneType, pronunciationSystem]
+  )
   const pageHtml = useMemo(
     () => convertTextContentToHtml(PAGE_SAMPLE, htmlOptions),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -252,20 +268,10 @@ function Welcome() {
   )
   const chineseFindHref = useMemo(() => chineseFindUrl(), [])
 
-  useEffect(() => {
-    // The sibling's icon comes from the store, as this guide's own icon does on
-    // their page; until it arrives the row shows a letter instead.
-    const image = new Image()
-    const showIcon = () => setChineseFindIconReady(true)
-    image.addEventListener("load", showIcon)
-    image.src = CHINESE_FIND_ICON
-    return () => image.removeEventListener("load", showIcon)
-  }, [])
-
   const chineseFindPromo = {
     href: chineseFindHref,
     icon: CHINESE_FIND_ICON,
-    label: "繁簡易搜"
+    label: CHINESE_FIND_NAME
   }
   const shortcutParts = shortcut ? shortcut.split("+") : []
 
@@ -301,9 +307,9 @@ function Welcome() {
       <header className="onboarding-header">
         <img src={iconUrl} alt="" />
         <div>
-          <h1>拼音標註工具</h1>
-          <p>漢字上方自動加上讀音，網頁與影片字幕都看得懂。</p>
-          <p className="hero-tags">網頁標註 · 影片字幕 · 拼音與注音 · 快捷鍵</p>
+          <h1>{t("welcomeBrand")}</h1>
+          <p>{t("welcomeTagline")}</p>
+          <p className="hero-tags">{t("welcomeHeroTags")}</p>
         </div>
         <div className="onboarding-lang">
           <select
@@ -329,17 +335,17 @@ function Welcome() {
           }}>
           <header className="step-head">
             <span className="step-number">1</span>
-            <h2>開啟擴充功能選單</h2>
+            <h2>{t("welcomeStep1Title")}</h2>
           </header>
           <BrowserMock
             mode="puzzle"
-            tab="新手指南"
+            tab={t("welcomeMockTab")}
             url="github.com/fixicelo/pinyin-annotator"
             href={REPO_URL}
             onAdvance={() => advanceFrom(0)}
             promo={chineseFindPromo}>
             <div className="mock-page-text">
-              <p>擴充功能收在網址列右邊的拼圖選單裡，點一下拼圖就會展開。</p>
+              <p>{t("welcomeStep1Body")}</p>
             </div>
           </BrowserMock>
         </article>
@@ -351,19 +357,17 @@ function Welcome() {
           }}>
           <header className="step-head">
             <span className="step-number">2</span>
-            <h2>把「拼音標註工具」釘選起來</h2>
+            <h2>{t("welcomeStep2Title", t("welcomeBrand"))}</h2>
           </header>
           <BrowserMock
             mode="menu"
-            tab="新手指南"
+            tab={t("welcomeMockTab")}
             url="github.com/fixicelo/pinyin-annotator"
             href={REPO_URL}
             onAdvance={() => advanceFrom(1)}
             promo={chineseFindPromo}>
             <div className="mock-page-text">
-              <p>
-                在清單裡找到「拼音標註工具」，按下右邊的釘選圖示，它就會固定在工具列上。
-              </p>
+              <p>{t("welcomeStep2Body", t("welcomeBrand"))}</p>
             </div>
             <div className="ext-menu">
               <a
@@ -376,39 +380,31 @@ function Welcome() {
                 href={chineseFindHref}
                 target="_blank"
                 rel="noopener"
-                aria-label="繁簡易搜（在擴充功能商店開啟，另開新分頁）">
-                {chineseFindIconReady ? (
-                  <img
-                    className="ext-icon store-icon"
-                    src={CHINESE_FIND_ICON}
-                    alt=""
-                  />
-                ) : (
-                  <span
-                    className="ext-icon tile chinese-find"
-                    aria-hidden="true">
-                    繁
-                  </span>
-                )}
-                <span className="ext-name">繁簡易搜</span>
+                aria-label={t("welcomePromoAria", CHINESE_FIND_NAME)}>
+                <img
+                  className="ext-icon store-icon"
+                  src={CHINESE_FIND_ICON}
+                  alt=""
+                />
+                <span className="ext-name">{CHINESE_FIND_NAME}</span>
                 <span className="ext-pin is-pinned" aria-hidden="true">
                   {PIN_FILLED}
                 </span>
               </a>
               <div className="ext-row is-active" aria-hidden="true">
                 <img className="ext-icon" src={iconUrl} alt="" />
-                <span className="ext-name">拼音標註工具</span>
+                <span className="ext-name">{t("welcomeBrand")}</span>
                 <span className="ext-pin is-target" data-cursor="">
                   {PIN_OUTLINE}
                   <span className="mock-badge" aria-hidden="true">
-                    釘選
+                    {t("welcomePinBadge")}
                   </span>
                   <Pointer />
                 </span>
               </div>
               <div className="ext-menu-sep" aria-hidden="true"></div>
               <div className="ext-row manage" aria-hidden="true">
-                <span className="ext-name">管理擴充功能</span>
+                <span className="ext-name">{t("welcomeManageExtensions")}</span>
               </div>
             </div>
           </BrowserMock>
@@ -421,35 +417,61 @@ function Welcome() {
           }}>
           <header className="step-head">
             <span className="step-number">3</span>
-            <h2>按 Annotate，頁面就有了讀音</h2>
+            <h2>{t("welcomeStep3Title", t("buttonAnnotate"))}</h2>
           </header>
           <BrowserMock
             mode="popup"
-            tab="新手指南"
+            tab={t("welcomeMockTab")}
             url="github.com/fixicelo/pinyin-annotator"
             href={REPO_URL}
             promo={chineseFindPromo}>
             <div className="mock-page-text">
-              <p>這個 popup 是真的，可以直接按。按一下 Annotate。</p>
+              <p>{t("welcomeStep3Body", t("buttonAnnotate"))}</p>
             </div>
             <article className="mock-article">
-              <h3 className="mock-article-title">讀一頁書</h3>
+              {isAnnotated ? (
+                <h3
+                  className="mock-article-title"
+                  dangerouslySetInnerHTML={{ __html: titleHtml }}
+                />
+              ) : (
+                <h3 className="mock-article-title">{ARTICLE_TITLE}</h3>
+              )}
               <div className="mock-article-rule" aria-hidden="true"></div>
-              <div
-                className={`demo-sample${isAnnotated ? " is-revealed" : ""}`}
-                dangerouslySetInnerHTML={{ __html: pageHtml }}
-              />
-              <div
-                className={`demo-sample${isAnnotated ? " is-revealed" : ""}`}
-                dangerouslySetInnerHTML={{ __html: pageSecondLineHtml }}
-              />
+              {isAnnotated ? (
+                <>
+                  <div
+                    className="demo-sample is-annotated"
+                    dangerouslySetInnerHTML={{ __html: pageHtml }}
+                  />
+                  <div
+                    className="demo-sample is-annotated"
+                    dangerouslySetInnerHTML={{
+                      __html: pageSecondLineHtml
+                    }}
+                  />
+                </>
+              ) : (
+                <>
+                  <div className="demo-sample">{PAGE_SAMPLE}</div>
+                  <div className="demo-sample">{PAGE_SAMPLE_SECOND_LINE}</div>
+                </>
+              )}
             </article>
             <div className="caption-stage">
-              <span
-                key={captionIndex}
-                className="caption-cue"
-                dangerouslySetInnerHTML={{ __html: captionHtml[captionIndex] }}
-              />
+              {isAnnotated ? (
+                <span
+                  key={captionIndex}
+                  className="caption-cue"
+                  dangerouslySetInnerHTML={{
+                    __html: captionHtml[captionIndex]
+                  }}
+                />
+              ) : (
+                <span key={captionIndex} className="caption-cue">
+                  {CAPTION_SAMPLES[captionIndex]}
+                </span>
+              )}
             </div>
             <div className="popup-mock" data-popup-mock="" ref={popupHostRef}>
               {popupRoot &&
@@ -502,25 +524,19 @@ function Welcome() {
                 )}
             </div>
           </BrowserMock>
-          <p className="privacy">
-            所有標註都在你的裝置上完成，不會上傳任何頁面內容。
-          </p>
         </article>
       </section>
 
       <section className="feature-tour">
         <div className="section-head">
-          <h2>更多功能</h2>
-          <p>裝好之後，這些也都在。</p>
+          <h2>{t("welcomeMoreTitle")}</h2>
+          <p>{t("welcomeMoreBody")}</p>
         </div>
 
         <div className="feature-grid">
           <article className="feature-card">
-            <h3>影片字幕</h3>
-            <p>
-              播放器換句時，字幕上的讀音也跟著更新。YouTube、Bilibili、Netflix
-              這類播放器的字幕都適用。
-            </p>
+            <h3>{t("welcomeCardCaptionsTitle")}</h3>
+            <p>{t("welcomeCardCaptionsBody")}</p>
             <div className="mini-demo">
               <div className="caption-stage is-mini">
                 <span
@@ -532,52 +548,50 @@ function Welcome() {
           </article>
 
           <article className="feature-card">
-            <h3>讀音樣式與大小</h3>
-            <p>
-              拼音或注音、要不要標聲調、字級大小與標註位置，都能在設定裡調整。
-            </p>
+            <h3>{t("welcomeCardStyleTitle")}</h3>
+            <p>{t("welcomeCardStyleBody")}</p>
             <div className="mini-chips">
               <span>pīn yīn</span>
               <span>pin yin</span>
               <span>ㄆㄧㄣ ㄧㄣ</span>
-              <span>標註大小 100%</span>
+              <span>{t("welcomeChipScale")}</span>
             </div>
           </article>
 
           <article className="feature-card">
-            <h3>快捷鍵與右鍵選單</h3>
-            <p>一鍵切換當前頁面的標註；也可以在頁面上按右鍵，從選單切換。</p>
+            <h3>{t("welcomeCardShortcutTitle")}</h3>
+            <p>{t("welcomeCardShortcutBody")}</p>
             <div className="mini-demo">
               <div className="ctx-mock">
                 <div className="ctx-menu">
-                  <div className="ctx-item is-muted">上一頁</div>
-                  <div className="ctx-item is-muted">重新整理</div>
+                  <div className="ctx-item is-muted">{t("welcomeCtxBack")}</div>
+                  <div className="ctx-item is-muted">
+                    {t("welcomeCtxReload")}
+                  </div>
                   <div className="ctx-sep"></div>
-                  <div className="ctx-item is-parent">
-                    拼音標註工具<span className="ctx-arrow">›</span>
-                    <div className="ctx-submenu">
-                      <div className="ctx-item is-active">標註這個頁面</div>
-                      <div className="ctx-item">清除標註</div>
-                    </div>
+                  {/* The extension adds one item, under its own icon. */}
+                  <div className="ctx-item is-active">
+                    <img className="ctx-icon" src={iconUrl} alt="" />
+                    <span>{t("contextMenuToggle")}</span>
                   </div>
                 </div>
               </div>
             </div>
             <p className="mini-shortcut">
-              <span>切換快捷鍵</span>
+              <span>{t("welcomeShortcutLabel")}</span>
               <span className="mini-shortcut-keys">
                 {shortcutParts.length > 0 ? (
                   shortcutParts.map((part) => <kbd key={part}>{part}</kbd>)
                 ) : (
-                  <kbd>未設定</kbd>
+                  <kbd>{t("welcomeShortcutUnset")}</kbd>
                 )}
               </span>
             </p>
           </article>
 
           <article className="feature-card">
-            <h3>多音字讀得對</h3>
-            <p>詞語裡的破音字會依上下文讀對音，不是一個字一個字猜。</p>
+            <h3>{t("welcomeCardPolyphoneTitle")}</h3>
+            <p>{t("welcomeCardPolyphoneBody")}</p>
             <div className="mini-demo mini-pairs">
               <span
                 className="mini-annotated"
@@ -588,18 +602,6 @@ function Welcome() {
                 dangerouslySetInnerHTML={{ __html: bankHtml[1] }}
               />
             </div>
-          </article>
-
-          <article className="feature-card">
-            <h3>完全還原</h3>
-            <p>
-              按 Clear 就把頁面還原成原樣，不留任何標記，也不會改動原始內容。
-            </p>
-            <div className="mini-demo">
-              <p className="mini-after">讀音落在字上，一頁書就有了聲音。</p>
-              <p className="mini-before">讀音落在字上，一頁書就有了聲音。</p>
-            </div>
-            <p className="feature-note">上：標註後，下：Clear 之後</p>
           </article>
         </div>
 
@@ -616,10 +618,8 @@ function Welcome() {
             <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
           </svg>
           <span className="feedback-copy">
-            <span className="feedback-title">有建議，或遇到問題？</span>
-            <span className="feedback-sub">
-              到 GitHub 專案頁開 issue 告訴我
-            </span>
+            <span className="feedback-title">{t("welcomeFeedbackTitle")}</span>
+            <span className="feedback-sub">{t("welcomeFeedbackBody")}</span>
           </span>
           <svg
             className="feedback-arrow"
@@ -637,19 +637,19 @@ function Welcome() {
       </section>
 
       <footer className="onboarding-footer">
-        <p>讀音樣式、大小與其他設定，之後都能在擴充功能的設定頁調整。</p>
+        <p>{t("welcomeFooterBody")}</p>
         <div className="onboarding-footer-actions">
           <button
             className="button secondary"
             type="button"
             onClick={() => void openOptionsPage()}>
-            開啟設定
+            {t("welcomeOpenOptions")}
           </button>
           <button
             className="button primary"
             type="button"
             onClick={() => void closeGuide()}>
-            開始使用
+            {t("welcomeStart")}
           </button>
         </div>
       </footer>

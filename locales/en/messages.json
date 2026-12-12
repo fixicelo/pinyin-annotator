@@ -239,6 +239,10 @@
     "message": "Report a bug",
     "description": "Options: report a bug footer link."
   },
+  "optionsReplayGuide": {
+    "message": "Show the guide again",
+    "description": "Link that reopens the first-run guide."
+  },
   "optionsFooterCopyright": {
     "message": "Pinyin Annotator © $1",
     "description": "Options: footer copyright, $1 is the year."
@@ -306,5 +310,137 @@
   "optionsFollowSystem": {
     "message": "Use browser language",
     "description": "Options: optionsFollowSystem label."
+  },
+  "welcomeBrand": {
+    "message": "Pinyin Annotator",
+    "description": "Short product name shown as the guide's heading."
+  },
+  "welcomeTagline": {
+    "message": "Readings above every Chinese character — on web pages and in video captions.",
+    "description": "One-sentence promise under the heading."
+  },
+  "welcomeHeroTags": {
+    "message": "Pages · Captions · Pinyin and Zhuyin · Shortcut",
+    "description": "Three to four keywords separated by dots."
+  },
+  "welcomeStep1Title": {
+    "message": "Open the extensions menu",
+    "description": "Heading of the first illustration."
+  },
+  "welcomeStep1Body": {
+    "message": "Extensions sit behind the puzzle piece at the right of the address bar. Click it and the list opens.",
+    "description": "Where the extensions menu is and that clicking it opens it."
+  },
+  "welcomeMockTab": {
+    "message": "Getting started",
+    "description": "Label of the tab drawn inside the mock browser window."
+  },
+  "welcomeStep2Title": {
+    "message": "Pin “$1”",
+    "description": "Heading with the product name as $1."
+  },
+  "welcomeStep2Body": {
+    "message": "Find $1 in the list and click the pin beside it. It stays on the toolbar from then on.",
+    "description": "How to pin the extension, with the product name as $1."
+  },
+  "welcomePinBadge": {
+    "message": "Pin",
+    "description": "Small badge on the pin icon."
+  },
+  "welcomeManageExtensions": {
+    "message": "Manage extensions",
+    "description": "Last row of the mock extensions menu."
+  },
+  "welcomePromoAria": {
+    "message": "$1 — opens in the extension store, in a new tab",
+    "description": "Accessible label of the sibling extension's menu row; $1 is its name."
+  },
+  "welcomeStep3Title": {
+    "message": "Press $1 and the page has readings",
+    "description": "Heading naming the annotate button as $1."
+  },
+  "welcomeStep3Body": {
+    "message": "This popup is the real one, so you can use it. Press $1.",
+    "description": "Invitation to use the live popup, naming the annotate button as $1."
+  },
+  "welcomeMoreTitle": {
+    "message": "More of what it does",
+    "description": "Heading of the feature card grid."
+  },
+  "welcomeMoreBody": {
+    "message": "Installed once, all of this is there.",
+    "description": "One line under that heading."
+  },
+  "welcomeCardCaptionsTitle": {
+    "message": "Video captions",
+    "description": "Feature card: video captions."
+  },
+  "welcomeCardCaptionsBody": {
+    "message": "When the player moves to the next line, the readings move with it — on YouTube, Bilibili, Netflix and any player with subtitles.",
+    "description": "Feature card body about captions."
+  },
+  "welcomeCardStyleTitle": {
+    "message": "Readings and size",
+    "description": "Feature card: reading style and size."
+  },
+  "welcomeCardStyleBody": {
+    "message": "Pinyin or Zhuyin, tone marks or none, how large and where they sit — all of it in the settings.",
+    "description": "Feature card body about style settings."
+  },
+  "welcomeChipScale": {
+    "message": "Size 100%",
+    "description": "Chip showing the annotation size setting."
+  },
+  "welcomeCardShortcutTitle": {
+    "message": "Shortcut and right-click",
+    "description": "Feature card: shortcut and context menu."
+  },
+  "welcomeCardShortcutBody": {
+    "message": "One keystroke toggles the current page, and the page’s own menu can toggle it too.",
+    "description": "Feature card body about toggling."
+  },
+  "welcomeCtxBack": {
+    "message": "Back",
+    "description": "Mock context menu item."
+  },
+  "welcomeCtxReload": {
+    "message": "Reload",
+    "description": "Mock context menu item."
+  },
+  "welcomeShortcutLabel": {
+    "message": "Shortcut",
+    "description": "Label beside the current shortcut keys."
+  },
+  "welcomeShortcutUnset": {
+    "message": "Not set",
+    "description": "Shown when no shortcut is assigned."
+  },
+  "welcomeCardPolyphoneTitle": {
+    "message": "Polyphones read right",
+    "description": "Feature card: polyphonic characters."
+  },
+  "welcomeCardPolyphoneBody": {
+    "message": "Inside a word, a character is read from its context rather than one character at a time.",
+    "description": "Feature card body about polyphones."
+  },
+  "welcomeFeedbackTitle": {
+    "message": "Something to suggest, or something broke?",
+    "description": "Feedback row heading."
+  },
+  "welcomeFeedbackBody": {
+    "message": "Open an issue on the GitHub project",
+    "description": "Feedback row sub-line."
+  },
+  "welcomeFooterBody": {
+    "message": "Reading style, size and everything else can be changed later in the extension’s settings.",
+    "description": "Line above the footer buttons."
+  },
+  "welcomeOpenOptions": {
+    "message": "Open settings",
+    "description": "Footer button opening the options page."
+  },
+  "welcomeStart": {
+    "message": "Start using it",
+    "description": "Footer button closing the guide."
   }
 }

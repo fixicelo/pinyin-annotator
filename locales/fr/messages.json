@@ -239,6 +239,9 @@
     "message": "Signaler un problème",
     "description": "Options : lien de signalement de bug dans le pied de page."
   },
+  "optionsReplayGuide": {
+    "message": "Revoir le guide"
+  },
   "optionsFooterCopyright": {
     "message": "Annotateur Pinyin © $1",
     "description": "Options : copyright du pied de page, $1 est l'année."
@@ -306,5 +309,104 @@
   "optionsFollowSystem": {
     "message": "Utiliser la langue du navigateur",
     "description": "Options: optionsFollowSystem label."
+  },
+  "welcomeBrand": {
+    "message": "Annotateur Pinyin"
+  },
+  "welcomeTagline": {
+    "message": "Les lectures s’affichent au-dessus de chaque caractère chinois, sur les pages et dans les sous-titres."
+  },
+  "welcomeHeroTags": {
+    "message": "Pages · Sous-titres · Pinyin et zhuyin · Raccourci"
+  },
+  "welcomeStep1Title": {
+    "message": "Ouvrez le menu des extensions"
+  },
+  "welcomeStep1Body": {
+    "message": "Les extensions se cachent derrière la pièce de puzzle, à droite de la barre d’adresse. Un clic ouvre la liste."
+  },
+  "welcomeMockTab": {
+    "message": "Premiers pas"
+  },
+  "welcomeStep2Title": {
+    "message": "Épinglez « $1 »"
+  },
+  "welcomeStep2Body": {
+    "message": "Trouvez $1 dans la liste et cliquez sur l’épingle à côté. Elle reste ensuite dans la barre d’outils."
+  },
+  "welcomePinBadge": {
+    "message": "Épingler"
+  },
+  "welcomeManageExtensions": {
+    "message": "Gérer les extensions"
+  },
+  "welcomePromoAria": {
+    "message": "$1 — s’ouvre dans la boutique d’extensions, dans un nouvel onglet"
+  },
+  "welcomeStep3Title": {
+    "message": "Appuyez sur $1 et la page a ses lectures"
+  },
+  "welcomeStep3Body": {
+    "message": "Cette fenêtre est la vraie : vous pouvez vous en servir. Appuyez sur $1."
+  },
+  "welcomeMoreTitle": {
+    "message": "Tout le reste"
+  },
+  "welcomeMoreBody": {
+    "message": "Une fois installée, tout cela est là."
+  },
+  "welcomeCardCaptionsTitle": {
+    "message": "Sous-titres vidéo"
+  },
+  "welcomeCardCaptionsBody": {
+    "message": "Quand le lecteur passe à la ligne suivante, les lectures suivent : sur YouTube, Bilibili, Netflix et tout lecteur avec sous-titres."
+  },
+  "welcomeCardStyleTitle": {
+    "message": "Lectures et taille"
+  },
+  "welcomeCardStyleBody": {
+    "message": "Pinyin ou zhuyin, avec ou sans marques de ton, quelle taille et à quel endroit : tout se règle dans les options."
+  },
+  "welcomeChipScale": {
+    "message": "Taille 100 %"
+  },
+  "welcomeCardShortcutTitle": {
+    "message": "Raccourci et clic droit"
+  },
+  "welcomeCardShortcutBody": {
+    "message": "Une touche bascule la page courante, et le menu de la page peut aussi le faire."
+  },
+  "welcomeCtxBack": {
+    "message": "Précédent"
+  },
+  "welcomeCtxReload": {
+    "message": "Actualiser"
+  },
+  "welcomeShortcutLabel": {
+    "message": "Raccourci"
+  },
+  "welcomeShortcutUnset": {
+    "message": "Non défini"
+  },
+  "welcomeCardPolyphoneTitle": {
+    "message": "Polyphones bien lus"
+  },
+  "welcomeCardPolyphoneBody": {
+    "message": "Dans un mot, un caractère se lit d’après son contexte, et non un caractère à la fois."
+  },
+  "welcomeFeedbackTitle": {
+    "message": "Une suggestion, ou un problème ?"
+  },
+  "welcomeFeedbackBody": {
+    "message": "Ouvrez un ticket sur le projet GitHub"
+  },
+  "welcomeFooterBody": {
+    "message": "Le style des lectures, leur taille et tout le reste se règlent plus tard dans les options de l’extension."
+  },
+  "welcomeOpenOptions": {
+    "message": "Ouvrir les options"
+  },
+  "welcomeStart": {
+    "message": "Commencer"
   }
 }

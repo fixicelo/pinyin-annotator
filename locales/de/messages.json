@@ -239,6 +239,9 @@
     "message": "Problem melden",
     "description": "Optionen: Link zum Melden eines Problems in der Fußzeile."
   },
+  "optionsReplayGuide": {
+    "message": "Anleitung erneut ansehen"
+  },
   "optionsFooterCopyright": {
     "message": "Pinyin-Annotator © $1",
     "description": "Optionen: Urheberrecht in der Fußzeile, $1 ist das Jahr."
@@ -306,5 +309,104 @@
   "optionsFollowSystem": {
     "message": "Sprache des Browsers verwenden",
     "description": "Options: optionsFollowSystem label."
+  },
+  "welcomeBrand": {
+    "message": "Pinyin Annotator"
+  },
+  "welcomeTagline": {
+    "message": "Über jedem chinesischen Zeichen steht die Lesung — auf Webseiten und in Untertiteln."
+  },
+  "welcomeHeroTags": {
+    "message": "Seiten · Untertitel · Pinyin und Zhuyin · Tastenkombination"
+  },
+  "welcomeStep1Title": {
+    "message": "Erweiterungsmenü öffnen"
+  },
+  "welcomeStep1Body": {
+    "message": "Erweiterungen liegen hinter dem Puzzleteil rechts neben der Adressleiste. Ein Klick öffnet die Liste."
+  },
+  "welcomeMockTab": {
+    "message": "Erste Schritte"
+  },
+  "welcomeStep2Title": {
+    "message": "„$1“ anheften"
+  },
+  "welcomeStep2Body": {
+    "message": "„$1“ in der Liste suchen und daneben auf das Anheft-Symbol klicken. Danach bleibt sie in der Symbolleiste."
+  },
+  "welcomePinBadge": {
+    "message": "Anheften"
+  },
+  "welcomeManageExtensions": {
+    "message": "Erweiterungen verwalten"
+  },
+  "welcomePromoAria": {
+    "message": "$1 — im Erweiterungs-Store in einem neuen Tab öffnen"
+  },
+  "welcomeStep3Title": {
+    "message": "Auf „$1“ drücken, und die Seite bekommt Lesungen"
+  },
+  "welcomeStep3Body": {
+    "message": "Dieses Popup ist das echte und lässt sich bedienen. Drücken Sie auf „$1“."
+  },
+  "welcomeMoreTitle": {
+    "message": "Mehr davon"
+  },
+  "welcomeMoreBody": {
+    "message": "Einmal installiert, ist alles davon da."
+  },
+  "welcomeCardCaptionsTitle": {
+    "message": "Video-Untertitel"
+  },
+  "welcomeCardCaptionsBody": {
+    "message": "Wechselt der Player zur nächsten Zeile, wandern die Lesungen mit — bei YouTube, Bilibili, Netflix und jedem Player mit Untertiteln."
+  },
+  "welcomeCardStyleTitle": {
+    "message": "Lesung und Größe"
+  },
+  "welcomeCardStyleBody": {
+    "message": "Pinyin oder Zhuyin, mit oder ohne Tonzeichen, wie groß und wo — alles in den Einstellungen."
+  },
+  "welcomeChipScale": {
+    "message": "Größe 100 %"
+  },
+  "welcomeCardShortcutTitle": {
+    "message": "Tastenkombination und Rechtsklick"
+  },
+  "welcomeCardShortcutBody": {
+    "message": "Ein Tastendruck schaltet die aktuelle Seite um, und das Kontextmenü der Seite kann das auch."
+  },
+  "welcomeCtxBack": {
+    "message": "Zurück"
+  },
+  "welcomeCtxReload": {
+    "message": "Neu laden"
+  },
+  "welcomeShortcutLabel": {
+    "message": "Umschalten"
+  },
+  "welcomeShortcutUnset": {
+    "message": "Nicht belegt"
+  },
+  "welcomeCardPolyphoneTitle": {
+    "message": "Mehrfachlesungen stimmen"
+  },
+  "welcomeCardPolyphoneBody": {
+    "message": "Innerhalb eines Wortes wird ein Zeichen aus dem Kontext gelesen, nicht Zeichen für Zeichen."
+  },
+  "welcomeFeedbackTitle": {
+    "message": "Etwas vorzuschlagen oder etwas kaputt?"
+  },
+  "welcomeFeedbackBody": {
+    "message": "Öffnen Sie ein Issue im GitHub-Projekt"
+  },
+  "welcomeFooterBody": {
+    "message": "Lesestil, Größe und alles andere lassen sich später in den Einstellungen der Erweiterung ändern."
+  },
+  "welcomeOpenOptions": {
+    "message": "Einstellungen öffnen"
+  },
+  "welcomeStart": {
+    "message": "Loslegen"
   }
 }

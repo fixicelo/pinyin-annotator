@@ -178,16 +178,6 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
-/* `.step p` also matches these, so keep the element in the selector. */
-p.privacy {
-  margin: 18px 0 0;
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: var(--brand-soft);
-  color: var(--brand-ink);
-  font-size: 16px;
-}
-
 /* Moving on to the next step: the window itself is clickable. */
 .browser-mock[data-advance] {
   cursor: pointer;
@@ -220,6 +210,9 @@ p.privacy {
 .onboarding-footer {
   position: sticky;
   bottom: 0;
+  /* The illustrations are positioned and carry their own stacking order; the
+     bar stays on top of them so what scrolls under it stays under it. */
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -519,6 +512,8 @@ a.address-text:hover {
   font-family: Georgia, "Times New Roman", "Songti TC", serif;
   font-size: 25px;
   font-weight: 400;
+  /* Room for the readings, which the headline shares with the paragraphs. */
+  line-height: 2.1;
 }
 
 .mock-article-rule {
@@ -829,7 +824,10 @@ a.address-text:hover {
 }
 
 .ctx-menu {
-  width: 128px;
+  /* Wide enough for the one item the extension adds, in any language. */
+  width: max-content;
+  min-width: 128px;
+  max-width: 100%;
   padding: 4px;
   border: 1px solid var(--ctx-line);
   border-radius: 8px;
@@ -841,12 +839,18 @@ a.address-text:hover {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   padding: 5px 8px;
   border-radius: 4px;
   color: var(--ctx-text);
-  white-space: nowrap;
+}
+
+/* Chrome's own entries are text; only the extension's carries an icon. */
+.ctx-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 3px;
 }
 
 .ctx-item.is-muted {
@@ -861,32 +865,6 @@ a.address-text:hover {
   height: 1px;
   margin: 4px 6px;
   background: var(--ctx-line);
-}
-
-.ctx-arrow {
-  color: var(--ctx-muted);
-}
-
-.ctx-submenu {
-  position: absolute;
-  top: -5px;
-  left: calc(100% + 2px);
-  width: 134px;
-  padding: 4px;
-  border: 1px solid var(--ctx-line);
-  border-radius: 8px;
-  background: var(--ctx-bg);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
-}
-
-.ctx-page {
-  margin-bottom: 10px;
-}
-
-.ctx-selected {
-  background: #b3d4fc;
-  color: #202124;
-  border-radius: 2px;
 }
 
 .feature-note {
@@ -1083,20 +1061,17 @@ a.address-text:hover {
   margin: 0 0 10px;
   color: var(--c-text);
   font-size: 16.5px;
-  line-height: 2.5;
+  line-height: 1.9;
 }
 
 .demo-sample:last-child {
   margin-bottom: 0;
 }
 
-.demo-sample rt {
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-
-.demo-sample.is-revealed rt {
-  opacity: 1;
+/* Annotated copy carries readings above each character, which takes the room
+   the un-annotated paragraph does not need. */
+.demo-sample.is-annotated {
+  line-height: 2.5;
 }
 
 .caption-stage {
@@ -1141,19 +1116,6 @@ a.address-text:hover {
   object-fit: cover;
 }
 
-.ext-icon.tile {
-  background: var(--c-field);
-  color: var(--c-muted);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.ext-icon.tile.chinese-find {
-  background: linear-gradient(140deg, #51939c, #3f7d86);
-  color: #ffffff;
-}
-
 /* The popup in step 3 is the shipped one; only its anchor is new. */
 .popup-mock {
   width: 420px;
@@ -1184,17 +1146,16 @@ a.address-text:hover {
   gap: 10px;
 }
 
+/* "Open settings" and "Start using it" are two lines apart in German; the
+   buttons are meant to be read as one, so they stay on one line each. */
+.onboarding-footer-actions .button {
+  white-space: nowrap;
+}
+
 .mini-pairs {
   display: flex;
   gap: 22px;
   font-size: 21px;
-}
-
-.mini-after,
-.mini-before {
-  margin: 0 0 8px;
-  color: var(--text);
-  font-size: 16px;
 }
 
 .mini-before {

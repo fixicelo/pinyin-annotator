@@ -101,20 +101,6 @@ export const BrowserMock: React.FC<BrowserMockProps> = ({
 }) => {
   const mockRef = useRef<HTMLDivElement>(null)
   const [inView, setInView] = useState(false)
-  const [promoIconReady, setPromoIconReady] = useState(false)
-
-  useEffect(() => {
-    if (!promo) {
-      return
-    }
-    // The store icon arrives over the network; until it does the button is not
-    // in the toolbar, the way an extension is not there before it is pinned.
-    const image = new Image()
-    const show = () => setPromoIconReady(true)
-    image.addEventListener("load", show)
-    image.src = promo.icon
-    return () => image.removeEventListener("load", show)
-  }, [promo])
 
   useEffect(() => {
     const mock = mockRef.current
@@ -210,8 +196,7 @@ export const BrowserMock: React.FC<BrowserMockProps> = ({
               target="_blank"
               rel="noopener"
               tabIndex={-1}
-              aria-label={promo.label}
-              hidden={!promoIconReady}>
+              aria-label={promo.label}>
               <img src={promo.icon} alt="" />
             </a>
           )}

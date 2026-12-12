@@ -69,6 +69,7 @@ export const i18nFallback: Record<string, string> = {
   optionsSkipPlaceholder: "TEXTAREA,CODE,PRE,KBD,INPUT",
   notificationSaved: "Saved",
   optionsReportBug: "Report a bug",
+  optionsReplayGuide: "Show the guide again",
   optionsFooterCopyright: "Pinyin Annotator © $1",
   optionsPreviewTitle: "Preview",
   optionsPreviewWithTones: "with tones",
@@ -87,5 +88,46 @@ export const i18nFallback: Record<string, string> = {
   annotateOnLoadTooltip: "Automatically annotate pinyin on every page load.",
   optionsLanguage: "Language",
   optionsLanguageDesc: "Choose the language for the extension interface.",
-  optionsFollowSystem: "Use browser language"
+  optionsFollowSystem: "Use browser language",
+  welcomeBrand: "Pinyin Annotator",
+  welcomeTagline:
+    "Readings above every Chinese character — on web pages and in video captions.",
+  welcomeHeroTags: "Pages · Captions · Pinyin and Zhuyin · Shortcut",
+  welcomeStep1Title: "Open the extensions menu",
+  welcomeStep1Body:
+    "Extensions sit behind the puzzle piece at the right of the address bar. Click it and the list opens.",
+  welcomeMockTab: "Getting started",
+  welcomeStep2Title: "Pin “$1”",
+  welcomeStep2Body:
+    "Find $1 in the list and click the pin beside it. It stays on the toolbar from then on.",
+  welcomePinBadge: "Pin",
+  welcomeManageExtensions: "Manage extensions",
+  welcomePromoAria: "$1 — opens in the extension store, in a new tab",
+  welcomeStep3Title: "Press $1 and the page has readings",
+  welcomeStep3Body: "This popup is the real one, so you can use it. Press $1.",
+  welcomeMoreTitle: "More of what it does",
+  welcomeMoreBody: "Installed once, all of this is there.",
+  welcomeCardCaptionsTitle: "Video captions",
+  welcomeCardCaptionsBody:
+    "When the player moves to the next line, the readings move with it — on YouTube, Bilibili, Netflix and any player with subtitles.",
+  welcomeCardStyleTitle: "Readings and size",
+  welcomeCardStyleBody:
+    "Pinyin or Zhuyin, tone marks or none, how large and where they sit — all of it in the settings.",
+  welcomeChipScale: "Size 100%",
+  welcomeCardShortcutTitle: "Shortcut and right-click",
+  welcomeCardShortcutBody:
+    "One keystroke toggles the current page, and the page’s own menu can toggle it too.",
+  welcomeCtxBack: "Back",
+  welcomeCtxReload: "Reload",
+  welcomeShortcutLabel: "Shortcut",
+  welcomeShortcutUnset: "Not set",
+  welcomeCardPolyphoneTitle: "Polyphones read right",
+  welcomeCardPolyphoneBody:
+    "Inside a word, a character is read from its context rather than one character at a time.",
+  welcomeFeedbackTitle: "Something to suggest, or something broke?",
+  welcomeFeedbackBody: "Open an issue on the GitHub project",
+  welcomeFooterBody:
+    "Reading style, size and everything else can be changed later in the extension’s settings.",
+  welcomeOpenOptions: "Open settings",
+  welcomeStart: "Start using it"
 }

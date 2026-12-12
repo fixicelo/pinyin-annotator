@@ -239,6 +239,9 @@
     "message": "Сообщить об ошибке",
     "description": "Параметры: ссылка сообщения об ошибке в нижнем колонтитуле."
   },
+  "optionsReplayGuide": {
+    "message": "Посмотреть руководство ещё раз"
+  },
   "optionsFooterCopyright": {
     "message": "Анотатор пиньинь © $1",
     "description": "Параметры: копирайт в нижнем колонтитуле, $1 — год."
@@ -306,5 +309,104 @@
   "optionsFollowSystem": {
     "message": "Использовать язык браузера",
     "description": "Options: optionsFollowSystem label."
+  },
+  "welcomeBrand": {
+    "message": "Анотатор пиньинь"
+  },
+  "welcomeTagline": {
+    "message": "Чтение стоит над каждым иероглифом — на веб-страницах и в субтитрах видео."
+  },
+  "welcomeHeroTags": {
+    "message": "Страницы · Субтитры · Пиньинь и чжуинь · Сочетание клавиш"
+  },
+  "welcomeStep1Title": {
+    "message": "Откройте меню расширений"
+  },
+  "welcomeStep1Body": {
+    "message": "Расширения скрыты за значком пазла справа от адресной строки. Нажмите на него — откроется список."
+  },
+  "welcomeMockTab": {
+    "message": "Первые шаги"
+  },
+  "welcomeStep2Title": {
+    "message": "Закрепите «$1»"
+  },
+  "welcomeStep2Body": {
+    "message": "Найдите $1 в списке и нажмите на кнопку с булавкой рядом. С этого момента расширение останется на панели."
+  },
+  "welcomePinBadge": {
+    "message": "Закрепить"
+  },
+  "welcomeManageExtensions": {
+    "message": "Управление расширениями"
+  },
+  "welcomePromoAria": {
+    "message": "$1 — откроется в магазине расширений в новой вкладке"
+  },
+  "welcomeStep3Title": {
+    "message": "Нажмите $1, и на странице появится чтение"
+  },
+  "welcomeStep3Body": {
+    "message": "Это настоящее всплывающее окно, им можно пользоваться. Нажмите $1."
+  },
+  "welcomeMoreTitle": {
+    "message": "Что ещё она умеет"
+  },
+  "welcomeMoreBody": {
+    "message": "После установки всё это уже доступно."
+  },
+  "welcomeCardCaptionsTitle": {
+    "message": "Субтитры видео"
+  },
+  "welcomeCardCaptionsBody": {
+    "message": "Когда плеер переходит к следующей строке, чтение меняется вместе с ней — на YouTube, Bilibili, Netflix и любом плеере с субтитрами."
+  },
+  "welcomeCardStyleTitle": {
+    "message": "Чтение и размер"
+  },
+  "welcomeCardStyleBody": {
+    "message": "Пиньинь или чжуинь, с тоновыми знаками или без, какого размера и где — всё это в настройках."
+  },
+  "welcomeChipScale": {
+    "message": "Размер 100%"
+  },
+  "welcomeCardShortcutTitle": {
+    "message": "Сочетание клавиш и правый клик"
+  },
+  "welcomeCardShortcutBody": {
+    "message": "Одно нажатие переключает текущую страницу; то же можно сделать из меню самой страницы."
+  },
+  "welcomeCtxBack": {
+    "message": "Назад"
+  },
+  "welcomeCtxReload": {
+    "message": "Обновить"
+  },
+  "welcomeShortcutLabel": {
+    "message": "Переключение"
+  },
+  "welcomeShortcutUnset": {
+    "message": "Не задано"
+  },
+  "welcomeCardPolyphoneTitle": {
+    "message": "Многочтения верные"
+  },
+  "welcomeCardPolyphoneBody": {
+    "message": "Внутри слова иероглиф читается по контексту, а не по одному."
+  },
+  "welcomeFeedbackTitle": {
+    "message": "Есть предложение или что-то сломалось?"
+  },
+  "welcomeFeedbackBody": {
+    "message": "Откройте issue в проекте на GitHub"
+  },
+  "welcomeFooterBody": {
+    "message": "Стиль чтения, размер и всё остальное можно поменять позже в настройках расширения."
+  },
+  "welcomeOpenOptions": {
+    "message": "Открыть настройки"
+  },
+  "welcomeStart": {
+    "message": "Начать пользоваться"
   }
 }

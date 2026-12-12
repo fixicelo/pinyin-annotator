@@ -239,6 +239,9 @@
     "message": "报告问题",
     "description": "选项：页脚报告问题链接。"
   },
+  "optionsReplayGuide": {
+    "message": "再看一次新手导览"
+  },
   "optionsFooterCopyright": {
     "message": "拼音标注工具 © $1",
     "description": "选项：页脚版权，$1 为年份。"
@@ -306,5 +309,104 @@
   "optionsFollowSystem": {
     "message": "使用浏览器语言",
     "description": "Options: optionsFollowSystem label."
+  },
+  "welcomeBrand": {
+    "message": "拼音标注工具"
+  },
+  "welcomeTagline": {
+    "message": "汉字上方自动加上读音，网页与视频字幕都看得懂。"
+  },
+  "welcomeHeroTags": {
+    "message": "网页标注 · 视频字幕 · 拼音与注音 · 快捷键"
+  },
+  "welcomeStep1Title": {
+    "message": "打开扩展程序菜单"
+  },
+  "welcomeStep1Body": {
+    "message": "扩展程序收在地址栏右边的拼图菜单里，点一下拼图就会展开。"
+  },
+  "welcomeMockTab": {
+    "message": "新手指南"
+  },
+  "welcomeStep2Title": {
+    "message": "把“$1”固定到工具栏"
+  },
+  "welcomeStep2Body": {
+    "message": "在列表里找到“$1”，点击右边的固定图标，它就会留在工具栏上。"
+  },
+  "welcomePinBadge": {
+    "message": "固定"
+  },
+  "welcomeManageExtensions": {
+    "message": "管理扩展程序"
+  },
+  "welcomePromoAria": {
+    "message": "$1（在扩展程序商店中打开，新标签页）"
+  },
+  "welcomeStep3Title": {
+    "message": "按“$1”，页面就有读音了"
+  },
+  "welcomeStep3Body": {
+    "message": "这个 popup 是真的，可以直接点。按一下“$1”。"
+  },
+  "welcomeMoreTitle": {
+    "message": "更多功能"
+  },
+  "welcomeMoreBody": {
+    "message": "安装好之后，这些也都在。"
+  },
+  "welcomeCardCaptionsTitle": {
+    "message": "视频字幕"
+  },
+  "welcomeCardCaptionsBody": {
+    "message": "播放器换句时，字幕上的读音也会跟着更新。YouTube、Bilibili、Netflix 这类播放器的字幕都适用。"
+  },
+  "welcomeCardStyleTitle": {
+    "message": "读音样式与大小"
+  },
+  "welcomeCardStyleBody": {
+    "message": "拼音或注音、是否标声调、字号大小与标注位置，都能在设置里调整。"
+  },
+  "welcomeChipScale": {
+    "message": "标注大小 100%"
+  },
+  "welcomeCardShortcutTitle": {
+    "message": "快捷键与右键菜单"
+  },
+  "welcomeCardShortcutBody": {
+    "message": "一键切换当前页面的标注；也可以在页面上点右键，从菜单切换。"
+  },
+  "welcomeCtxBack": {
+    "message": "后退"
+  },
+  "welcomeCtxReload": {
+    "message": "重新加载"
+  },
+  "welcomeShortcutLabel": {
+    "message": "切换快捷键"
+  },
+  "welcomeShortcutUnset": {
+    "message": "未设置"
+  },
+  "welcomeCardPolyphoneTitle": {
+    "message": "多音字读得对"
+  },
+  "welcomeCardPolyphoneBody": {
+    "message": "词语里的多音字会按上下文读对音，不是一个字一个字猜。"
+  },
+  "welcomeFeedbackTitle": {
+    "message": "有建议，或遇到问题？"
+  },
+  "welcomeFeedbackBody": {
+    "message": "到 GitHub 项目页开 issue 告诉我"
+  },
+  "welcomeFooterBody": {
+    "message": "读音样式、大小与其他设置，之后都能在扩展程序的设置页调整。"
+  },
+  "welcomeOpenOptions": {
+    "message": "打开设置"
+  },
+  "welcomeStart": {
+    "message": "开始使用"
   }
 }

@@ -239,6 +239,9 @@
     "message": "Segnala un problema",
     "description": "Opzioni: link per segnalare un problema nel piè di pagina."
   },
+  "optionsReplayGuide": {
+    "message": "Rivedi la guida"
+  },
   "optionsFooterCopyright": {
     "message": "Annotatore Pinyin © $1",
     "description": "Opzioni: copyright nel piè di pagina, $1 è l'anno."
@@ -306,5 +309,104 @@
   "optionsFollowSystem": {
     "message": "Usa la lingua del browser",
     "description": "Options: optionsFollowSystem label."
+  },
+  "welcomeBrand": {
+    "message": "Annotatore Pinyin"
+  },
+  "welcomeTagline": {
+    "message": "Le letture stanno sopra ogni carattere cinese, nelle pagine e nei sottotitoli dei video."
+  },
+  "welcomeHeroTags": {
+    "message": "Pagine · Sottotitoli · Pinyin e zhuyin · Scorciatoia"
+  },
+  "welcomeStep1Title": {
+    "message": "Apri il menu delle estensioni"
+  },
+  "welcomeStep1Body": {
+    "message": "Le estensioni stanno dietro il pezzo di puzzle a destra della barra degli indirizzi. Un clic apre l’elenco."
+  },
+  "welcomeMockTab": {
+    "message": "Per iniziare"
+  },
+  "welcomeStep2Title": {
+    "message": "Fissa «$1»"
+  },
+  "welcomeStep2Body": {
+    "message": "Trova $1 nell’elenco e fai clic sulla puntina accanto. Da quel momento resta nella barra degli strumenti."
+  },
+  "welcomePinBadge": {
+    "message": "Fissa"
+  },
+  "welcomeManageExtensions": {
+    "message": "Gestisci estensioni"
+  },
+  "welcomePromoAria": {
+    "message": "$1 — si apre nello store delle estensioni, in una nuova scheda"
+  },
+  "welcomeStep3Title": {
+    "message": "Premi $1 e la pagina ha le sue letture"
+  },
+  "welcomeStep3Body": {
+    "message": "Questo popup è quello vero, quindi puoi usarlo. Premi $1."
+  },
+  "welcomeMoreTitle": {
+    "message": "Tutto il resto"
+  },
+  "welcomeMoreBody": {
+    "message": "Una volta installata, c’è anche questo."
+  },
+  "welcomeCardCaptionsTitle": {
+    "message": "Sottotitoli dei video"
+  },
+  "welcomeCardCaptionsBody": {
+    "message": "Quando il player passa alla riga successiva, le letture lo seguono: su YouTube, Bilibili, Netflix e qualsiasi player con sottotitoli."
+  },
+  "welcomeCardStyleTitle": {
+    "message": "Letture e dimensione"
+  },
+  "welcomeCardStyleBody": {
+    "message": "Pinyin o zhuyin, con o senza segni di tono, quanto grandi e dove: tutto nelle impostazioni."
+  },
+  "welcomeChipScale": {
+    "message": "Dimensione 100%"
+  },
+  "welcomeCardShortcutTitle": {
+    "message": "Scorciatoia e clic destro"
+  },
+  "welcomeCardShortcutBody": {
+    "message": "Un tasto attiva o disattiva la pagina corrente, e anche il menu della pagina può farlo."
+  },
+  "welcomeCtxBack": {
+    "message": "Indietro"
+  },
+  "welcomeCtxReload": {
+    "message": "Ricarica"
+  },
+  "welcomeShortcutLabel": {
+    "message": "Scorciatoia"
+  },
+  "welcomeShortcutUnset": {
+    "message": "Non impostata"
+  },
+  "welcomeCardPolyphoneTitle": {
+    "message": "Polifoniche corrette"
+  },
+  "welcomeCardPolyphoneBody": {
+    "message": "Dentro una parola un carattere si legge dal contesto, non uno alla volta."
+  },
+  "welcomeFeedbackTitle": {
+    "message": "Un suggerimento o qualcosa non va?"
+  },
+  "welcomeFeedbackBody": {
+    "message": "Apri una issue sul progetto GitHub"
+  },
+  "welcomeFooterBody": {
+    "message": "Lo stile delle letture, la dimensione e tutto il resto si possono cambiare dopo nelle impostazioni dell’estensione."
+  },
+  "welcomeOpenOptions": {
+    "message": "Apri impostazioni"
+  },
+  "welcomeStart": {
+    "message": "Inizia a usarla"
   }
 }

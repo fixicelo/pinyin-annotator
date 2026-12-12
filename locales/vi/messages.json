@@ -239,6 +239,9 @@
     "message": "Báo lỗi",
     "description": "Tùy chọn: liên kết báo lỗi ở chân trang."
   },
+  "optionsReplayGuide": {
+    "message": "Xem lại hướng dẫn"
+  },
   "optionsFooterCopyright": {
     "message": "Chú thích Pinyin © $1",
     "description": "Tùy chọn: bản quyền chân trang, $1 là năm."
@@ -306,5 +309,104 @@
   "optionsFollowSystem": {
     "message": "Dùng ngôn ngữ trình duyệt",
     "description": "Options: optionsFollowSystem label."
+  },
+  "welcomeBrand": {
+    "message": "Chú thích Pinyin"
+  },
+  "welcomeTagline": {
+    "message": "Cách đọc nằm trên từng chữ Hán, cả trên trang web và trong phụ đề video."
+  },
+  "welcomeHeroTags": {
+    "message": "Trang web · Phụ đề · Pinyin và chú âm · Phím tắt"
+  },
+  "welcomeStep1Title": {
+    "message": "Mở menu tiện ích"
+  },
+  "welcomeStep1Body": {
+    "message": "Tiện ích nằm sau biểu tượng mảnh ghép ở bên phải thanh địa chỉ. Bấm vào đó là danh sách mở ra."
+  },
+  "welcomeMockTab": {
+    "message": "Bắt đầu"
+  },
+  "welcomeStep2Title": {
+    "message": "Ghim “$1”"
+  },
+  "welcomeStep2Body": {
+    "message": "Tìm $1 trong danh sách và bấm vào biểu tượng ghim bên cạnh. Từ đó nó sẽ nằm trên thanh công cụ."
+  },
+  "welcomePinBadge": {
+    "message": "Ghim"
+  },
+  "welcomeManageExtensions": {
+    "message": "Quản lý tiện ích"
+  },
+  "welcomePromoAria": {
+    "message": "$1 — mở trong cửa hàng tiện ích, ở thẻ mới"
+  },
+  "welcomeStep3Title": {
+    "message": "Bấm $1 là trang đã có cách đọc"
+  },
+  "welcomeStep3Body": {
+    "message": "Cửa sổ này là cửa sổ thật, nên bạn dùng được ngay. Hãy bấm $1."
+  },
+  "welcomeMoreTitle": {
+    "message": "Những gì khác"
+  },
+  "welcomeMoreBody": {
+    "message": "Cài một lần là có tất cả những thứ này."
+  },
+  "welcomeCardCaptionsTitle": {
+    "message": "Phụ đề video"
+  },
+  "welcomeCardCaptionsBody": {
+    "message": "Khi trình phát chuyển sang dòng tiếp theo, cách đọc cũng chuyển theo — trên YouTube, Bilibili, Netflix và mọi trình phát có phụ đề."
+  },
+  "welcomeCardStyleTitle": {
+    "message": "Cách đọc và kích thước"
+  },
+  "welcomeCardStyleBody": {
+    "message": "Pinyin hay chú âm, có dấu thanh hay không, lớn cỡ nào và nằm ở đâu — tất cả trong phần cài đặt."
+  },
+  "welcomeChipScale": {
+    "message": "Cỡ chú thích 100%"
+  },
+  "welcomeCardShortcutTitle": {
+    "message": "Phím tắt và chuột phải"
+  },
+  "welcomeCardShortcutBody": {
+    "message": "Một phím để bật tắt chú thích cho trang hiện tại, và menu chuột phải của trang cũng làm được."
+  },
+  "welcomeCtxBack": {
+    "message": "Quay lại"
+  },
+  "welcomeCtxReload": {
+    "message": "Tải lại"
+  },
+  "welcomeShortcutLabel": {
+    "message": "Phím chuyển"
+  },
+  "welcomeShortcutUnset": {
+    "message": "Chưa đặt"
+  },
+  "welcomeCardPolyphoneTitle": {
+    "message": "Đa âm đọc đúng"
+  },
+  "welcomeCardPolyphoneBody": {
+    "message": "Trong một từ, mỗi chữ được đọc theo ngữ cảnh chứ không đọc từng chữ một."
+  },
+  "welcomeFeedbackTitle": {
+    "message": "Có góp ý, hay gặp lỗi?"
+  },
+  "welcomeFeedbackBody": {
+    "message": "Mở issue trên dự án GitHub"
+  },
+  "welcomeFooterBody": {
+    "message": "Kiểu hiển thị, kích thước và mọi thứ khác đều có thể đổi sau trong phần cài đặt của tiện ích."
+  },
+  "welcomeOpenOptions": {
+    "message": "Mở cài đặt"
+  },
+  "welcomeStart": {
+    "message": "Bắt đầu dùng"
   }
 }
