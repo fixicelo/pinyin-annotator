@@ -10,6 +10,7 @@ import {
   type Response
 } from "~constants"
 import { applyLanguage, useI18n } from "~lib/i18n"
+import { isMobileBrowser } from "~lib/platform"
 import { useCommandShortcut } from "~lib/use-command-shortcut"
 
 import { openOptionsPage } from "./openOptionsPage"
@@ -27,7 +28,7 @@ function Popup() {
   const [uiLanguage] = useStorage<string>(StorageKey.uiLanguage, "")
 
   useEffect(() => {
-    if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
+    if (isMobileBrowser(navigator.userAgent)) {
       document.documentElement.classList.add("is-mobile")
     }
   }, [])
